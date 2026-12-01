@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderación · Astro Reader</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F4FF">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <!--
+    Panel de moderación de la comunidad de Astro Reader.
+    No guarda ninguna clave secreta: entra con la cuenta de Astro Reader y el servidor (Supabase,
+    funciones admin_* de 19-moderacion.sql) revisa que sea administradora antes de mostrar o cambiar algo.
+  -->
+  <style>
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    :root {
+      --fondo: #F7F4FF; --tarjeta: #FFFFFF; --texto: #2E2A55; --suave: #7C7799; --acento: #7B6CF6; --acento-claro: #EEE9FF;
+      --rosa: #F07FB0; --rosa-claro: #FDE8F1; --amarillo: #F2A93B; --amarillo-claro: #FFF4D9; --menta: #3FB894; --menta-claro: #E1F5EE;
+      --cielo: #5AAEEB; --cielo-claro: #E6F1FB; --rojo: #D9534F; --rojo-claro: #FDECEC; --borde: #ECE6FA;
+      --sombra: 0 2px 10px rgba(58, 42, 110, .06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.45 Inter, system-ui, sans-serif; }
+    h1, h2, h3, .outfit { font-family: Outfit, Inter, sans-serif; letter-spacing: -.01em; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    h3 { font-size: 16px; margin: 0; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .oculto { display: none !important; }
+    .suave { color: var(--suave); }
+    .chico { font-size: 13px; }
+
+    /* ---------- Entrar */
+    #entrar { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    .caja-entrar { width: 100%; max-width: 380px; background: var(--tarjeta); border-radius: 28px; padding: 30px 26px; box-shadow: var(--sombra); }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .logo span { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 20px;
+                 background: linear-gradient(135deg, #9B8CF8, #7B6CF6); color: #fff; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--suave); margin: 14px 0 6px; }
+    input[type=email], input[type=password], input[type=search], textarea, select {
+      width: 100%; border: 1.5px solid var(--borde); border-radius: 14px; padding: 11px 14px; background: #fff; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--acento); }
+    .boton { border: 0; border-radius: 14px; padding: 10px 16px; font-weight: 600; background: var(--acento); color: #fff; }
+    .boton:disabled { opacity: .55; cursor: default; }
+    .boton.ancho { width: 100%; margin-top: 20px; padding: 13px; }
+    .boton.claro { background: var(--acento-claro); color: var(--acento); }
+    .boton.peligro { background: var(--rojo-claro); color: var(--rojo); }
+    .boton.menta { background: var(--menta-claro); color: #0b6b4f; }
+    .boton.amarillo { background: var(--amarillo-claro); color: #7a4a05; }
+    .boton.chico { padding: 6px 11px; border-radius: 11px; font-size: 13px; }
+    .error { color: var(--rojo); font-size: 14px; margin-top: 12px; }
+
+    /* ---------- Panel */
+    #panel { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+    nav { background: var(--tarjeta); border-right: 1px solid var(--borde); padding: 22px 14px; position: sticky; top: 0; height: 100vh; }
+    nav .logo { padding: 0 8px 10px; }
+    nav button { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 9px 10px;
+                 border-radius: 14px; text-align: left; font-weight: 600; color: var(--suave); }
+    nav button .ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; background: var(--fondo); }
+    nav button.activo { background: var(--acento-claro); color: var(--texto); }
+    nav button.activo .ico { background: #fff; }
+    nav .globo { margin-left: auto; background: var(--rosa); color: #fff; font-size: 12px; border-radius: 10px; padding: 1px 7px; }
+    nav .salir { margin-top: 18px; font-weight: 400; }
+    main { padding: 26px 30px 60px; max-width: 980px; width: 100%; }
+    .cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+
+    .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .numero { background: var(--tarjeta); border-radius: 22px; padding: 16px; box-shadow: var(--sombra); }
+    .numero .ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; margin-bottom: 10px; }
+    .numero b { display: block; font: 700 28px Outfit, sans-serif; }
+    .numero span { color: var(--suave); font-size: 13px; }
+
+    .tarjeta { background: var(--tarjeta); border-radius: 22px; padding: 16px 18px; box-shadow: var(--sombra); margin-bottom: 14px; }
+    .fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .crece { flex: 1; min-width: 0; }
+    .pildora { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; }
+    .p-spoiler { background: var(--amarillo-claro); color: #7a4a05; }
+    .p-ofensivo { background: var(--rojo-claro); color: var(--rojo); }
+    .p-spam { background: var(--cielo-claro); color: #0c447c; }
+    .p-suplantacion { background: var(--rosa-claro); color: #72243e; }
+    .p-otro { background: var(--acento-claro); color: #3c3489; }
+    .p-tipo { background: var(--fondo); color: var(--suave); }
+    .p-suspendida { background: var(--rojo); color: #fff; }
+    .contenido { background: var(--fondo); border-radius: 16px; padding: 12px 14px; margin: 12px 0; white-space: pre-wrap; word-break: break-word; }
+    .contenido .cita { font-family: Georgia, serif; font-style: italic; }
+    .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; overflow: hidden; display: grid; place-items: center;
+              background: linear-gradient(135deg, #F3D9C9, #D9A48B); color: #fff; font: 700 17px Outfit, sans-serif; }
+    .avatar.grande { width: 78px; height: 78px; font-size: 34px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .persona { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; text-align: left; }
+    .persona b { display: block; font-size: 14px; }
+    .persona span { color: var(--suave); font-size: 13px; }
+    .portada-libro { width: 46px; height: 66px; border-radius: 6px; object-fit: cover; background: #E9E3F7; flex: none; }
+    .portada-perfil { height: 110px; border-radius: 18px; background: linear-gradient(135deg, #C9B8F0, #F3C6DC) center/cover; margin-bottom: -30px; }
+
+    .pestanas { display: inline-flex; background: var(--tarjeta); border-radius: 14px; padding: 4px; box-shadow: var(--sombra); }
+    .pestanas button { border: 0; background: none; border-radius: 11px; padding: 7px 14px; font-weight: 600; color: var(--suave); }
+    .pestanas button.activo { background: var(--acento); color: #fff; }
+    .vacio { text-align: center; color: var(--suave); padding: 40px 10px; }
+    .vacio div { font-size: 34px; margin-bottom: 6px; }
+    .seccion-titulo { font: 600 15px Outfit, sans-serif; margin: 22px 0 10px; }
+    .comentario { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--borde); }
+    .comentario:first-child { border-top: 0; }
+    .mas { display: block; margin: 10px auto 0; }
+    .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--texto); color: #fff;
+             padding: 10px 18px; border-radius: 14px; font-size: 14px; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+
+    /* ---------- Ventana para confirmar / suspender */
+    .fondo-ventana { position: fixed; inset: 0; background: rgba(30, 24, 60, .4); display: grid; place-items: center; padding: 18px; z-index: 20; }
+    .ventana { background: #fff; border-radius: 24px; padding: 22px; width: 100%; max-width: 420px; }
+    .ventana p { margin: 8px 0 0; }
+    .opciones-dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .opciones-dias button { border: 1.5px solid var(--borde); background: #fff; border-radius: 12px; padding: 9px 4px; font-weight: 600; }
+    .opciones-dias button.activo { border-color: var(--acento); background: var(--acento-claro); color: var(--acento); }
+    .ventana .acciones { justify-content: flex-end; margin-top: 18px; }
+
+    @media (max-width: 760px) {
+      #panel { grid-template-columns: 1fr; }
+      nav { position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 10; display: flex; padding: 6px;
+            border-right: 0; border-top: 1px solid var(--borde); justify-content: space-around; }
+      nav .logo, nav .texto-menu, nav .salir { display: none; }
+      nav button { flex-direction: column; gap: 2px; width: auto; padding: 4px 8px; font-size: 11px; position: relative; }
+      nav .globo { position: absolute; top: 0; right: 2px; }
+      main { padding: 18px 14px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== Entrar ===================== -->
+  <section id="entrar" class="oculto">
+    <form class="caja-entrar" id="formEntrar">
+      <div class="logo"><span>🛡️</span><div><h1>Moderación</h1><div class="suave chico">Astro Reader</div></div></div>
+      <p class="suave chico" style="margin:0">Entra con tu cuenta de Astro Reader de administradora.</p>
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button class="boton ancho" id="botonEntrar">Entrar</button>
+      <div class="error" id="errorEntrar"></div>
+    </form>
+  </section>
+
+  <!-- ===================== Panel ===================== -->
+  <div id="panel" class="oculto">
+    <nav>
+      <div class="logo"><span>🛡️</span><div><h3>Moderación</h3><div class="suave chico">Astro Reader</div></div></div>
+      <button data-vista="inicio"><span class="ico">🏠</span><span class="texto-menu-s">Inicio</span></button>
+      <button data-vista="reportes"><span class="ico">🚩</span><span class="texto-menu-s">Reportes</span><span class="globo oculto" id="globoReportes"></span></button>
+      <button data-vista="buscar"><span class="ico">🔎</span><span class="texto-menu-s">Personas</span></button>
+      <button data-vista="posts"><span class="ico">📚</span><span class="texto-menu-s">Publicaciones</span></button>
+      <button data-vista="suspendidas"><span class="ico">⏸️</span><span class="texto-menu-s">Suspendidas</span></button>
+      <button class="salir" id="botonSalir"><span class="ico">↩️</span>Salir</button>
+    </nav>
+    <main id="contenido"></main>
+  </div>
+
+  <div id="ventana" class="fondo-ventana oculto"></div>
+  <div id="aviso" class="aviso oculto"></div>
+
+  <script>
+    'use strict';
+    // Supabase público (la misma dirección y clave pública que usa la app). Sin sesión de
+    // administradora, las funciones admin_* responden "permiso denegado".
+    const SUPABASE = 'https://ukjtwrjfysniveacxhww.supabase.co';
+    const CLAVE = 'sb_publishable_nprVKjoBaKpkXsDfUCJcQA_gnPBxlrh';
+    const GUARDADO = 'astro-moderacion';
+
+    const AVATARES = { libros: '📚', luna: '🌙', zorro: '🦊', gato: '🐱', flor: '🌸', cafe: '☕', estrellas: '✨', mariposa: '🦋',
+      hongo: '🍄', oso: '🧸', girasol: '🌻', planeta: '🪐', rana: '🐸', vela: '🕯️', pluma: '🪶', corazon: '💌' };
+    const MOTIVOS = { spoiler: 'Spoiler', ofensivo: 'Ofensivo', spam: 'Spam', suplantacion: 'Suplantación', otro: 'Otro' };
+    const TIPOS_REPORTE = { comentario: '💬 Comentario', post: '📚 Publicación', resena: '⭐ Reseña', perfil: '👤 Perfil' };
+
+    const $ = (id) => document.getElementById(id);
+    // Todo lo que escriben las personas se muestra como texto, nunca como HTML.
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const esImagen = (v) => typeof v === 'string' && v.startsWith('https://');
+    const fecha = (v) => {
+      if (!v) return '';
+      if (String(v).includes('infinity')) return 'para siempre';
+      return new Date(v).toLocaleString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    };
+    const hasta = (v) => (String(v).includes('infinity') ? 'para siempre' : 'hasta el ' + fecha(v));
+
+    // ---------------------------------------------------------------- Sesión
+    let sesion = JSON.parse(localStorage.getItem(GUARDADO) || 'null');
+    const guardarSesion = (s) => {
+      sesion = s ? { token: s.access_token, renovar: s.refresh_token, vence: Date.now() + (s.expires_in - 60) * 1000 } : null;
+      if (sesion) localStorage.setItem(GUARDADO, JSON.stringify(sesion)); else localStorage.removeItem(GUARDADO);
+    };
+
+    async function pedirToken(tipo, cuerpo) {
+      const r = await fetch(`${SUPABASE}/auth/v1/token?grant_type=${tipo}`, {
+        method: 'POST', headers: { apikey: CLAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
+      });
+      const datos = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(datos.error_description || datos.msg || datos.message || 'No se pudo entrar');
+      return datos;
+    }
+
+    async function token() {
+      if (!sesion) throw new Error('sin_sesion');
+      if (Date.now() > sesion.vence) guardarSesion(await pedirToken('refresh_token', { refresh_token: sesion.renovar }));
+      return sesion.token;
+    }
+
+    // Llama a una función del servidor (rpc).
+    async function rpc(nombre, args = {}) {
+      const r = await fetch(`${SUPABASE}/rest/v1/rpc/${nombre}`, {
+        method: 'POST',
+        headers: { apikey: CLAVE, Authorization: 'Bearer ' + (await token()), 'Content-Type': 'application/json' },
+        body: JSON.stringify(args),
+      });
+      const texto = await r.text();
+      const datos = texto ? JSON.parse(texto) : null;
+      if (!r.ok) {
+        if (r.status === 401) { guardarSesion(null); mostrarEntrar(); }
+        throw new Error(datos?.message || 'Error del servidor');
+      }
+      return datos;
+    }
+
+    function mostrarEntrar(mensaje = '') {
+      $('panel').classList.add('oculto');
+      $('entrar').classList.remove('oculto');
+      $('errorEntrar').textContent = mensaje;
+    }
+
+    $('formEntrar').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('botonEntrar').disabled = true;
+      $('errorEntrar').textContent = '';
+      try {
+        guardarSesion(await pedirToken('password', { email: $('correo').value.trim(), password: $('clave').value }));
+        $('clave').value = '';
+        await arrancar();
+      } catch (err) {
+        $('errorEntrar').textContent = /invalid/i.test(err.message) ? 'Correo o contraseña incorrectos.' : err.message;
+      } finally {
+        $('botonEntrar').disabled = false;
+      }
+    });
+
+    $('botonSalir').addEventListener('click', () => { guardarSesion(null); mostrarEntrar(); });
+
+    async function arrancar() {
+      if (!sesion) return mostrarEntrar();
+      try {
+        if (!(await rpc('es_admin'))) {
+          guardarSesion(null);
+          return mostrarEntrar('Esta cuenta no es administradora.');
+        }
+      } catch {
+        guardarSesion(null);
+        return mostrarEntrar('Tu sesión terminó. Vuelve a entrar.');
+      }
+      $('entrar').classList.add('oculto');
+      $('panel').classList.remove('oculto');
+      ir(location.hash.slice(1) || 'inicio');
+    }
+
+    // ---------------------------------------------------------------- Ayudas de dibujo
+    function avatar(p, grande = false) {
+      const clase = 'avatar' + (grande ? ' grande' : '');
+      const foto = p?.foto;
+      if (esImagen(foto)) return `<span class="${clase}"><img src="${esc(foto)}" alt=""></span>`;
+      const emoji = typeof foto === 'string' && foto.startsWith('avatar:') ? AVATARES[foto.slice(7)] : null;
+      if (emoji) return `<span class="${clase}" style="background:linear-gradient(135deg,#EEE9FF,#FDE8F1)">${emoji}</span>`;
+      return `<span class="${clase}">${esc((p?.nombre || '·').trim()[0]?.toUpperCase() || '·')}</span>`;
+    }
+    function persona(p, extra = '') {
+      if (!p) return '<span class="suave chico">(cuenta borrada)</span>';
+      return `<button class="persona" data-persona="${esc(p.id)}">${avatar(p)}<span><b>${esc(p.nombre)}</b>
+        <span>${p.usuario ? '@' + esc(p.usuario) : 'sin @ (fuera de la comunidad)'}${extra}</span></span></button>
+        ${p.suspendida_hasta ? `<span class="pildora p-suspendida">Suspendida ${esc(hasta(p.suspendida_hasta))}</span>` : ''}`;
+    }
+    const portadaLibro = (url) => (esImagen(url) ? `<img class="portada-libro" src="${esc(url)}" alt="">` : '<span class="portada-libro"></span>');
+    const estrellas = (n) => (n > 0 ? '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n)) : '');
+    function textoPost(p) {
+      if (!p) return '';
+      if (p.tipo === 'empezo') return `Empezó a leer <b>${esc(p.titulo)}</b>`;
+      if (p.tipo === 'termino') return `Terminó <b>${esc(p.titulo)}</b>`;
+      if (p.tipo === 'insignia') return `Ganó la calling card <b>${esc(p.dato)}</b>`;
+      if (p.tipo === 'racha') return `Llegó a <b>${esc(p.dato)} días</b> de racha`;
+      return esc(p.titulo);
+    }
+    function vacio(emoji, texto) { return `<div class="tarjeta vacio"><div>${emoji}</div>${esc(texto)}</div>`; }
+    function avisar(texto) {
+      const a = $('aviso');
+      a.textContent = texto;
+      a.classList.remove('oculto');
+      clearTimeout(avisar.t);
+      avisar.t = setTimeout(() => a.classList.add('oculto'), 2600);
+    }
+    const cargando = () => ($('contenido').innerHTML = '<div class="vacio"><div>⏳</div>Cargando…</div>');
+    const fallo = (err) => ($('contenido').innerHTML = vacio('⚠️', 'No se pudo cargar: ' + err.message));
+
+    // Ventana de confirmación. Devuelve true si confirma.
+    function confirmar(titulo, mensaje, textoBoton = 'Confirmar', peligro = true) {
+      return new Promise((listo) => {
+        const v = $('ventana');
+        v.innerHTML = `<div class="ventana"><h2>${esc(titulo)}</h2><p class="suave">${esc(mensaje)}</p>
+          <div class="acciones"><button class="boton claro" data-r="0">Cancelar</button>
+          <button class="boton ${peligro ? 'peligro' : ''}" data-r="1">${esc(textoBoton)}</button></div></div>`;
+        v.classList.remove('oculto');
+        v.onclick = (e) => {
+          const r = e.target.closest('[data-r]')?.dataset.r;
+          if (r === undefined && e.target !== v) return;
+          v.classList.add('oculto');
+          listo(r === '1');
+        };
+      });
+    }
+
+    // Ventana para suspender: elige cuánto tiempo y el motivo.
+    function pedirSuspension(nombre, motivoInicial = '') {
+      return new Promise((listo) => {
+        const v = $('ventana');
+        let dias = 7;
+        v.innerHTML = `<div class="ventana"><h2>Suspender a ${esc(nombre)}</h2>
+          <p class="suave chico">Mientras dure, nadie verá su perfil ni sus publicaciones, y no podrá publicar, comentar, reaccionar ni seguir.</p>
+          <label>¿Por cuánto tiempo?</label>
+          <div class="opciones-dias">
+            <button data-d="7" class="activo">7 días</button><button data-d="30">30 días</button><button data-d="0">Para siempre</button>
+          </div>
+          <label for="motivoSusp">Motivo (lo podrá ver ella en la app)</label>
+          <textarea id="motivoSusp" rows="2" maxlength="300">${esc(motivoInicial)}</textarea>
+          <div class="acciones"><button class="boton claro" data-r="0">Cancelar</button><button class="boton peligro" data-r="1">Suspender</button></div></div>`;
+        v.classList.remove('oculto');
+        v.onclick = (e) => {
+          const d = e.target.closest('[data-d]');
+          if (d) {
+            dias = Number(d.dataset.d);
+            v.querySelectorAll('[data-d]').forEach((b) => b.classList.toggle('activo', b === d));
+            return;
+          }
+          const r = e.target.closest('[data-r]')?.dataset.r;
+          if (r === undefined && e.target !== v) return;
+          const motivo = $('motivoSusp').value.trim();
+          v.classList.add('oculto');
+          listo(r === '1' ? { dias: dias || null, motivo } : null);
+        };
+      });
+    }
+
+    // ---------------------------------------------------------------- Navegación
+    const vistas = { inicio: verInicio, reportes: verReportes, buscar: verBuscar, posts: verPosts, suspendidas: verSuspendidas };
+    function ir(vista, ...args) {
+      if (vista.startsWith('persona/')) { args = [vista.slice(8)]; vista = 'persona'; }
+      const f = vista === 'persona' ? verPersona : vistas[vista] || verInicio;
+      document.querySelectorAll('nav [data-vista]').forEach((b) =>
+        b.classList.toggle('activo', b.dataset.vista === vista || (vista === 'persona' && b.dataset.vista === 'buscar')));
+      history.replaceState(null, '', '#' + (vista === 'persona' ? 'persona/' + args[0] : vista));
+      window.scrollTo(0, 0);
+      $('contenido').onclick = null; // cada vista pone sus propios botones
+      f(...args);
+    }
+    document.querySelector('nav').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-vista]');
+      if (b) ir(b.dataset.vista);
+    });
+    // Tocar a una persona en cualquier lista abre su ficha.
+    $('contenido').addEventListener('click', (e) => {
+      const p = e.target.closest('[data-persona]');
+      if (p && p.dataset.persona) ir('persona', p.dataset.persona);
+    });
+
+    async function actualizarGlobo() {
+      try {
+        const r = await rpc('admin_resumen');
+        $('globoReportes').textContent = r.pendientes;
+        $('globoReportes').classList.toggle('oculto', !r.pendientes);
+        return r;
+      } catch { return null; }
+    }
+
+    // ---------------------------------------------------------------- Inicio
+    async function verInicio() {
+      cargando();
+      try {
+        const r = await actualizarGlobo();
+        if (!r) throw new Error('sin datos');
+        const numero = (ico, color, valor, texto, vista) => `<div class="numero" ${vista ? `style="cursor:pointer" data-ir="${vista}"` : ''}>
+          <div class="ico" style="background:${color}">${ico}</div><b>${valor}</b><span>${texto}</span></div>`;
+        $('contenido').innerHTML = `<div class="cabeza"><div><h1>¡Hola! 👋</h1><div class="suave">Así va la comunidad de Astro Reader.</div></div></div>
+          <div class="tarjetas">
+            ${numero('🚩', 'var(--rosa-claro)', r.pendientes, 'reportes por revisar', 'reportes')}
+            ${numero('📅', 'var(--amarillo-claro)', r.reportes_7d, 'reportes en 7 días', 'reportes')}
+            ${numero('⏸️', 'var(--rojo-claro)', r.suspendidas, 'cuentas suspendidas', 'suspendidas')}
+            ${numero('👥', 'var(--acento-claro)', r.en_comunidad, 'personas en la comunidad', 'buscar')}
+            ${numero('📚', 'var(--cielo-claro)', r.posts_24h, 'publicaciones hoy', 'posts')}
+            ${numero('💬', 'var(--menta-claro)', r.comentarios_24h, 'comentarios hoy', 'posts')}
+          </div>
+          ${r.pendientes ? `<button class="boton" data-ir="reportes">Revisar ${r.pendientes} reporte${r.pendientes === 1 ? '' : 's'}</button>`
+                         : vacio('🌸', 'No hay reportes pendientes. ¡Todo tranquilo!')}`;
+        $('contenido').querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(b.dataset.ir)));
+      } catch (err) { fallo(err); }
+    }
+
+    // ---------------------------------------------------------------- Reportes
+    let verRevisados = false;
+    async function verReportes() {
+      cargando();
+      try {
+        const lista = await rpc('admin_reportes', { p_pendientes: !verRevisados });
+        actualizarGlobo();
+        $('contenido').innerHTML = `<div class="cabeza"><div><h1>Reportes</h1>
+          <div class="suave">Lo que las personas reportaron. Revisa el contenido y decide qué hacer.</div></div>
+          <div class="pestanas"><button data-rev="0" class="${verRevisados ? '' : 'activo'}">Pendientes</button>
+          <button data-rev="1" class="${verRevisados ? 'activo' : ''}">Revisados</button></div></div>
+          <div id="listaReportes">${lista.length ? lista.map(tarjetaReporte).join('') :
+            vacio(verRevisados ? '🗂️' : '🌸', verRevisados ? 'Todavía no hay reportes revisados.' : 'No hay reportes pendientes.')}</div>`;
+        $('contenido').querySelectorAll('[data-rev]').forEach((b) =>
+          b.addEventListener('click', () => { verRevisados = b.dataset.rev === '1'; verReportes(); }));
+        $('listaReportes').addEventListener('click', accionReporte);
+        window.__reportes = lista;
+      } catch (err) { fallo(err); }
+    }
+
+    function tarjetaReporte(r) {
+      let contenido = '';
+      const acc = [];
+      if (r.tipo === 'comentario') {
+        contenido = r.comentario ? `<div class="contenido">${esc(r.comentario.texto)}</div>`
+                                 : `<div class="contenido suave">El comentario ya se borró. Decía: “${esc(r.detalle)}”</div>`;
+        if (r.comentario) acc.push(`<button class="boton chico peligro" data-a="borrarComentario">Borrar comentario</button>`);
+      } else if (r.tipo === 'post') {
+        contenido = r.post ? `<div class="contenido fila">${portadaLibro(r.post.portada)}<div>${textoPost(r.post)}</div></div>`
+                           : `<div class="contenido suave">La publicación ya se borró.</div>`;
+        if (r.post) acc.push(`<button class="boton chico peligro" data-a="borrarPost">Borrar publicación</button>`);
+      } else if (r.tipo === 'resena') {
+        const f = r.ficha;
+        contenido = f ? `<div class="contenido"><div class="fila">${portadaLibro(f.portada)}<div><b>${esc(f.titulo)}</b>
+            <div>${estrellas(f.estrellas)}</div></div></div>
+            ${f.resena ? `<p>${esc(f.resena)}</p>` : ''}${f.frase ? `<p class="cita">“${esc(f.frase)}”</p>` : ''}
+            ${!f.resena && !f.frase ? '<p class="suave">Ya no tiene reseña ni frase.</p>' : ''}</div>`
+          : `<div class="contenido suave">Ese libro ya no está en su perfil.</div>`;
+        if (f && (f.resena || f.frase)) acc.push(`<button class="boton chico peligro" data-a="quitarResena">Quitar reseña y frase</button>`);
+      } else {
+        const p = r.perfil;
+        contenido = p ? `<div class="contenido"><b>${esc(p.nombre)}</b>${p.bio ? `<p>${esc(p.bio)}</p>` : '<p class="suave">Sin frase.</p>'}
+            <div class="fila">${esImagen(p.foto) ? `<a href="${esc(p.foto)}" target="_blank" rel="noopener">Ver foto</a>` : ''}
+            ${esImagen(p.portada) ? `<a href="${esc(p.portada)}" target="_blank" rel="noopener">Ver portada</a>` : ''}</div></div>` : '';
+        if (p?.bio) acc.push(`<button class="boton chico peligro" data-a="limpiar" data-que="bio">Quitar frase</button>`);
+        if (esImagen(p?.foto)) acc.push(`<button class="boton chico peligro" data-a="limpiar" data-que="foto">Quitar foto</button>`);
+        if (esImagen(p?.portada)) acc.push(`<button class="boton chico peligro" data-a="limpiar" data-que="portada">Quitar portada</button>`);
+      }
+      if (r.reportada && !r.reportada.suspendida_hasta) acc.push(`<button class="boton chico amarillo" data-a="suspender">Suspender cuenta</button>`);
+      acc.push(r.revisado ? `<button class="boton chico claro" data-a="pendiente">Volver a pendiente</button>`
+                          : `<button class="boton chico menta" data-a="revisado">✓ Marcar revisado</button>`);
+      return `<div class="tarjeta" data-reporte="${r.id}">
+        <div class="fila"><span class="pildora p-${esc(r.motivo)}">${esc(MOTIVOS[r.motivo] || r.motivo)}</span>
+          <span class="pildora p-tipo">${TIPOS_REPORTE[r.tipo]}</span><span class="suave chico">${esc(fecha(r.creado))}</span></div>
+        <div class="fila" style="margin-top:12px"><div class="crece">${persona(r.reportada || (r.usuario_reportado ? { nombre: '@' + r.usuario_reportado } : null),
+          r.veces > 1 ? ` · <b style="color:var(--rojo);display:inline">${r.veces} reportes</b>` : '')}</div>
+          <span class="suave chico">Reportó: ${r.quien ? esc(r.quien.usuario ? '@' + r.quien.usuario : r.quien.nombre) : 'cuenta borrada'}</span></div>
+        ${contenido}
+        ${r.tipo !== 'comentario' && r.tipo !== 'post' && r.detalle ? `<div class="suave chico">Lo que escribió quien reportó: ${esc(r.detalle)}</div>` : ''}
+        <div class="acciones">${acc.join('')}</div></div>`;
+    }
+
+    async function accionReporte(e) {
+      const b = e.target.closest('[data-a]');
+      if (!b) return;
+      const id = Number(b.closest('[data-reporte]').dataset.reporte);
+      const r = window.__reportes.find((x) => x.id === id);
+      const quien = r.reportada?.nombre || 'esta persona';
+      try {
+        switch (b.dataset.a) {
+          case 'borrarComentario':
+            if (!(await confirmar('¿Borrar el comentario?', 'Se borra para siempre y se marca el reporte como revisado.', 'Borrar'))) return;
+            await rpc('admin_borrar_comentario', { p_id: r.comentario.id });
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Comentario borrado');
+            break;
+          case 'borrarPost':
+            if (!(await confirmar('¿Borrar la publicación?', 'Se borra con sus reacciones y comentarios. El reporte se marca como revisado.', 'Borrar'))) return;
+            await rpc('admin_borrar_post', { p_id: r.post.id });
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Publicación borrada');
+            break;
+          case 'quitarResena':
+            if (!(await confirmar('¿Quitar la reseña y la frase?', `El libro sigue en el perfil de ${quien}, pero sin ese texto (aunque lo vuelva a subir).`, 'Quitar'))) return;
+            await rpc('admin_quitar_resena', { p_usuario: r.reportada.id, p_libro: r.libro_id });
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Reseña quitada');
+            break;
+          case 'limpiar': {
+            const nombres = { bio: 'la frase', foto: 'la foto', portada: 'la portada' };
+            if (!(await confirmar(`¿Quitar ${nombres[b.dataset.que]} del perfil?`, `Si ${quien} vuelve a subir la misma, se quitará sola.`, 'Quitar'))) return;
+            await rpc('admin_limpiar_perfil', { p_usuario: r.reportada.id, p_que: b.dataset.que });
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Quitado del perfil');
+            break;
+          }
+          case 'suspender': {
+            const s = await pedirSuspension(quien, r.motivo === 'spoiler' ? 'Compartir spoilers' : MOTIVOS[r.motivo] || '');
+            if (!s) return;
+            await rpc('admin_suspender', { p_usuario: r.reportada.id, p_dias: s.dias, p_motivo: s.motivo });
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Cuenta suspendida');
+            break;
+          }
+          case 'revisado':
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: true });
+            avisar('Marcado como revisado');
+            break;
+          case 'pendiente':
+            await rpc('admin_marcar_reporte', { p_id: id, p_revisado: false });
+            avisar('Volvió a pendientes');
+            break;
+        }
+        verReportes();
+      } catch (err) { avisar('No se pudo: ' + err.message); }
+    }
+
+    // ---------------------------------------------------------------- Buscar persona
+    let ultimaBusqueda = '';
+    function verBuscar() {
+      $('contenido').innerHTML = `<div class="cabeza"><div><h1>Personas</h1>
+        <div class="suave">Busca por @usuario, nombre o correo.</div></div></div>
+        <form id="formBuscar" class="fila" style="margin-bottom:16px"><input id="textoBuscar" type="search" placeholder="@usuario, nombre o correo" class="crece" style="flex:1">
+        <button class="boton">Buscar</button></form><div id="resultados"></div>`;
+      $('textoBuscar').value = ultimaBusqueda;
+      $('formBuscar').addEventListener('submit', (e) => { e.preventDefault(); buscar(); });
+      $('textoBuscar').focus();
+      if (ultimaBusqueda) buscar();
+    }
+    async function buscar() {
+      ultimaBusqueda = $('textoBuscar').value.trim();
+      if (ultimaBusqueda.length < 2) return ($('resultados').innerHTML = vacio('🔎', 'Escribe al menos 2 letras.'));
+      $('resultados').innerHTML = '<div class="vacio">Buscando…</div>';
+      try {
+        const lista = await rpc('admin_buscar', { p_texto: ultimaBusqueda });
+        $('resultados').innerHTML = lista.length ? lista.map((p) => `<div class="tarjeta fila"><div class="crece">${persona(p,
+            ` · ${esc(p.correo)}`)}</div>${p.privado ? '<span class="pildora p-tipo">🔒 Privada</span>' : ''}
+            ${p.reportes ? `<span class="pildora p-ofensivo">${p.reportes} reporte${p.reportes === 1 ? '' : 's'}</span>` : ''}</div>`).join('')
+          : vacio('🤷', 'No encontré a nadie con eso.');
+      } catch (err) { $('resultados').innerHTML = vacio('⚠️', err.message); }
+    }
+
+    // ---------------------------------------------------------------- Ficha de una persona
+    async function verPersona(id) {
+      cargando();
+      try {
+        const p = await rpc('admin_persona', { p_id: id });
+        if (!p) return ($('contenido').innerHTML = vacio('🤷', 'Esa cuenta ya no existe.'));
+        window.__persona = p;
+        const portada = esImagen(p.portada) ? `style="background-image:url('${esc(p.portada)}')"` : '';
+        $('contenido').innerHTML = `
+          <button class="boton chico claro" data-ir="buscar" style="margin-bottom:14px">← Personas</button>
+          <div class="portada-perfil" ${portada}></div>
+          <div class="tarjeta" style="padding-top:20px">
+            <div class="fila">${avatar(p, true)}<div class="crece"><h1>${esc(p.nombre)} ${p.es_pro ? '👑' : ''}</h1>
+              <div class="suave">${p.usuario ? '@' + esc(p.usuario) : 'Sin @ (fuera de la comunidad)'} · ${esc(p.correo)}</div>
+              <div class="suave chico">Cuenta desde ${esc(fecha(p.cuenta_desde))} · ${p.privado ? '🔒 Privada' : 'Pública'} ·
+                ${p.seguidores} seguidores · ${p.seguidos} seguidos · ${p.libros_leidos} leídos · racha ${p.racha}</div></div></div>
+            ${p.bio ? `<div class="contenido">${esc(p.bio)}</div>` : ''}
+            ${p.suspendida_hasta ? `<div class="contenido" style="background:var(--rojo-claro)"><b>⏸️ Suspendida ${esc(hasta(p.suspendida_hasta))}</b>
+              ${p.suspension_motivo ? `<div>Motivo: ${esc(p.suspension_motivo)}</div>` : ''}</div>` : ''}
+            <div class="acciones">
+              ${p.suspendida_hasta ? '<button class="boton chico menta" data-a="quitarSusp">Quitar suspensión</button>'
+                                   : '<button class="boton chico amarillo" data-a="suspender">Suspender cuenta</button>'}
+              ${p.bio ? '<button class="boton chico peligro" data-a="limpiar" data-que="bio">Quitar frase</button>' : ''}
+              ${esImagen(p.foto) ? '<button class="boton chico peligro" data-a="limpiar" data-que="foto">Quitar foto</button>' : ''}
+              ${esImagen(p.portada) ? '<button class="boton chico peligro" data-a="limpiar" data-que="portada">Quitar portada</button>' : ''}
+            </div>
+          </div>
+
+          <div class="seccion-titulo">🚩 Reportes recibidos (${p.reportes.length})</div>
+          ${p.reportes.length ? `<div class="tarjeta">${p.reportes.map((r) => `<div class="comentario"><span class="pildora p-${esc(r.motivo)}">${esc(MOTIVOS[r.motivo])}</span>
+            <div class="crece">${esc(r.detalle) || '<span class="suave">(sin texto)</span>'}<div class="suave chico">${esc(fecha(r.creado))} · ${r.revisado ? 'revisado' : 'pendiente'}</div></div></div>`).join('')}</div>`
+            : '<div class="suave chico">Ninguno.</div>'}
+
+          <div class="seccion-titulo">💬 Comentarios que escribió (${p.comentarios.length})</div>
+          ${p.comentarios.length ? `<div class="tarjeta">${p.comentarios.map((c) => `<div class="comentario" data-comentario="${c.id}"><div class="crece">
+            ${esc(c.texto)}<div class="suave chico">En la publicación de @${esc(c.post_de)} sobre “${esc(c.post_titulo || '')}” · ${esc(fecha(c.creado))}</div></div>
+            <button class="boton chico peligro" data-a="borrarComentario">Borrar</button></div>`).join('')}</div>` : '<div class="suave chico">Ninguno.</div>'}
+
+          <div class="seccion-titulo">⭐ Reseñas y frases en su perfil (${p.fichas.length})</div>
+          ${p.fichas.map((f) => `<div class="tarjeta" data-libro="${esc(f.libro_id)}"><div class="fila">${portadaLibro(f.portada)}<div class="crece"><b>${esc(f.titulo)}</b>
+            <div>${estrellas(f.estrellas)}</div></div><button class="boton chico peligro" data-a="quitarResena">Quitar reseña y frase</button></div>
+            ${f.resena ? `<div class="contenido">${esc(f.resena)}</div>` : ''}${f.frase ? `<div class="contenido cita">“${esc(f.frase)}”</div>` : ''}</div>`).join('')
+            || '<div class="suave chico">Ninguna.</div>'}
+
+          <div class="seccion-titulo">🖍️ Notas compartidas (${p.notas.length})</div>
+          ${p.notas.length ? `<div class="tarjeta">${p.notas.map((n) => `<div class="comentario" data-nota="${esc(n.id)}"><div class="crece">
+            <span class="cita">“${esc(n.texto)}”</span>${n.nota ? `<div>✎ ${esc(n.nota)}</div>` : ''}<div class="suave chico">${esc(n.titulo_libro)}</div></div>
+            <button class="boton chico peligro" data-a="quitarNota">Quitar</button></div>`).join('')}</div>` : '<div class="suave chico">Ninguna.</div>'}
+
+          <div class="seccion-titulo">📚 Publicaciones (${p.posts.length})</div>
+          ${p.posts.length ? `<div class="tarjeta">${p.posts.map((x) => `<div class="comentario" data-post="${x.id}">${portadaLibro(x.portada)}<div class="crece">
+            ${textoPost(x)}<div class="suave chico">${esc(fecha(x.creado))} · ${x.comentarios} comentario${x.comentarios === 1 ? '' : 's'}</div></div>
+            <button class="boton chico peligro" data-a="borrarPost">Borrar</button></div>`).join('')}</div>` : '<div class="suave chico">Ninguna.</div>'}`;
+        $('contenido').querySelector('[data-ir]').addEventListener('click', () => ir('buscar'));
+        $('contenido').onclick = accionPersona;
+      } catch (err) { fallo(err); }
+    }
+
+    async function accionPersona(e) {
+      const b = e.target.closest('[data-a]');
+      if (!b) return;
+      const p = window.__persona;
+      try {
+        switch (b.dataset.a) {
+          case 'suspender': {
+            const s = await pedirSuspension(p.nombre);
+            if (!s) return;
+            await rpc('admin_suspender', { p_usuario: p.id, p_dias: s.dias, p_motivo: s.motivo });
+            avisar('Cuenta suspendida');
+            break;
+          }
+          case 'quitarSusp':
+            if (!(await confirmar('¿Quitar la suspensión?', `${p.nombre} vuelve a aparecer en la comunidad y puede comentar.`, 'Quitar suspensión', false))) return;
+            await rpc('admin_quitar_suspension', { p_usuario: p.id });
+            avisar('Suspensión quitada');
+            break;
+          case 'limpiar': {
+            const nombres = { bio: 'la frase', foto: 'la foto', portada: 'la portada' };
+            if (!(await confirmar(`¿Quitar ${nombres[b.dataset.que]}?`, 'Si vuelve a subir la misma, se quitará sola.', 'Quitar'))) return;
+            await rpc('admin_limpiar_perfil', { p_usuario: p.id, p_que: b.dataset.que });
+            avisar('Quitado del perfil');
+            break;
+          }
+          case 'borrarComentario':
+            if (!(await confirmar('¿Borrar el comentario?', 'Se borra para siempre.', 'Borrar'))) return;
+            await rpc('admin_borrar_comentario', { p_id: Number(b.closest('[data-comentario]').dataset.comentario) });
+            avisar('Comentario borrado');
+            break;
+          case 'quitarResena':
+            if (!(await confirmar('¿Quitar la reseña y la frase?', 'El libro sigue en su perfil, sin ese texto.', 'Quitar'))) return;
+            await rpc('admin_quitar_resena', { p_usuario: p.id, p_libro: b.closest('[data-libro]').dataset.libro });
+            avisar('Reseña quitada');
+            break;
+          case 'quitarNota':
+            if (!(await confirmar('¿Quitar esta nota?', 'Deja de verse en su perfil.', 'Quitar'))) return;
+            await rpc('admin_quitar_nota', { p_usuario: p.id, p_id: b.closest('[data-nota]').dataset.nota });
+            avisar('Nota quitada');
+            break;
+          case 'borrarPost':
+            if (!(await confirmar('¿Borrar la publicación?', 'Se borra con sus reacciones y comentarios.', 'Borrar'))) return;
+            await rpc('admin_borrar_post', { p_id: Number(b.closest('[data-post]').dataset.post) });
+            avisar('Publicación borrada');
+            break;
+          default:
+            return;
+        }
+        verPersona(p.id);
+      } catch (err) { avisar('No se pudo: ' + err.message); }
+    }
+
+    // ---------------------------------------------------------------- Publicaciones recientes
+    let posts = [];
+    async function verPosts(mas = false) {
+      if (!mas) { posts = []; cargando(); }
+      try {
+        const antes = mas && posts.length ? posts[posts.length - 1].creado : null;
+        const nuevos = await rpc('admin_posts', { p_antes: antes });
+        posts = posts.concat(nuevos);
+        $('contenido').innerHTML = `<div class="cabeza"><div><h1>Publicaciones</h1>
+          <div class="suave">Lo más reciente de toda la comunidad, con sus comentarios.</div></div></div>
+          ${posts.length ? posts.map((x) => `<div class="tarjeta" data-post="${x.id}">
+            <div class="fila"><div class="crece">${persona(x.persona)}</div><span class="suave chico">${esc(fecha(x.creado))}</span></div>
+            <div class="contenido fila">${portadaLibro(x.portada)}<div class="crece">${textoPost(x)}</div>
+              <button class="boton chico peligro" data-a="borrarPost">Borrar publicación</button></div>
+            ${x.comentarios.length ? x.comentarios.map((c) => `<div class="comentario" data-comentario="${c.id}">${avatar(c.persona)}
+              <div class="crece"><b class="chico">${esc(c.persona?.nombre)}</b> <span class="suave chico">${c.persona?.usuario ? '@' + esc(c.persona.usuario) : ''} · ${esc(fecha(c.creado))}</span>
+              <div>${esc(c.texto)}</div></div><button class="boton chico peligro" data-a="borrarComentario">Borrar</button></div>`).join('')
+              : '<div class="suave chico">Sin comentarios.</div>'}</div>`).join('') : vacio('📭', 'Todavía no hay publicaciones.')}
+          ${nuevos.length === 40 ? '<button class="boton claro mas" id="cargarMas">Cargar más</button>' : ''}`;
+        $('cargarMas')?.addEventListener('click', () => verPosts(true));
+        $('contenido').onclick = async (e) => {
+          const b = e.target.closest('[data-a]');
+          if (!b) return;
+          try {
+            if (b.dataset.a === 'borrarPost') {
+              if (!(await confirmar('¿Borrar la publicación?', 'Se borra con sus reacciones y comentarios.', 'Borrar'))) return;
+              await rpc('admin_borrar_post', { p_id: Number(b.closest('[data-post]').dataset.post) });
+              avisar('Publicación borrada');
+            } else if (b.dataset.a === 'borrarComentario') {
+              if (!(await confirmar('¿Borrar el comentario?', 'Se borra para siempre.', 'Borrar'))) return;
+              await rpc('admin_borrar_comentario', { p_id: Number(b.closest('[data-comentario]').dataset.comentario) });
+              avisar('Comentario borrado');
+            }
+            verPosts();
+          } catch (err) { avisar('No se pudo: ' + err.message); }
+        };
+      } catch (err) { fallo(err); }
+    }
+
+    // ---------------------------------------------------------------- Suspendidas
+    async function verSuspendidas() {
+      cargando();
+      try {
+        const lista = await rpc('admin_suspendidas');
+        $('contenido').innerHTML = `<div class="cabeza"><div><h1>Suspendidas</h1>
+          <div class="suave">Cuentas que no aparecen en la comunidad por ahora.</div></div></div>
+          ${lista.length ? lista.map((p) => `<div class="tarjeta" data-id="${esc(p.id)}"><div class="fila"><div class="crece">${persona(p)}</div>
+            <button class="boton chico menta" data-a="quitarSusp">Quitar suspensión</button></div>
+            ${p.motivo ? `<div class="suave chico" style="margin-top:8px">Motivo: ${esc(p.motivo)}</div>` : ''}</div>`).join('')
+            : vacio('🌸', 'No hay cuentas suspendidas.')}`;
+        $('contenido').onclick = async (e) => {
+          const b = e.target.closest('[data-a="quitarSusp"]');
+          if (!b) return;
+          if (!(await confirmar('¿Quitar la suspensión?', 'Vuelve a aparecer en la comunidad.', 'Quitar suspensión', false))) return;
+          try {
+            await rpc('admin_quitar_suspension', { p_usuario: b.closest('[data-id]').dataset.id });
+            avisar('Suspensión quitada');
+            verSuspendidas();
+          } catch (err) { avisar('No se pudo: ' + err.message); }
+        };
+      } catch (err) { fallo(err); }
+    }
+
+    arrancar();
+  </script>
+</body>
+</html>
