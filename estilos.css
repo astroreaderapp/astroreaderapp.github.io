@@ -158,6 +158,11 @@ section { padding: 40px 0; }
 }
 .tarjeta h3 { font-size: 1.25rem; font-weight: 600; margin: 18px 0 8px; }
 .tarjeta p { margin: 0; color: var(--texto-suave); }
+/* Etiqueta para funciones que llegan en la próxima actualización */
+.pronto {
+  display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; background: var(--coral); color: #fff; white-space: nowrap;
+}
 .icono {
   width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
   background: var(--icono-fondo); color: var(--icono);
