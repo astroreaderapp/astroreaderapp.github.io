@@ -140,11 +140,12 @@
 
     /* Pantallas angostas: el menú sigue a la izquierda, como una columna delgada (ícono + nombre corto). */
     @media (max-width: 760px) {
-      #panel { grid-template-columns: 74px 1fr; }
-      nav { padding: 12px 4px; overflow-y: auto; }
+      #panel { grid-template-columns: 88px 1fr; }
+      nav { padding: 12px 4px; overflow-y: auto; scrollbar-width: none; }
+      nav::-webkit-scrollbar { display: none; }
       nav .logo { display: none; }
-      nav button { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 10.5px; line-height: 1.15; text-align: center;
-                   position: relative; margin-bottom: 4px; }
+      nav button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px; font-size: 10px; line-height: 1.15;
+                   text-align: center; position: relative; margin-bottom: 4px; letter-spacing: -.01em; }
       nav .globo { position: absolute; top: 2px; right: 6px; font-size: 10px; padding: 0 5px; }
       nav .salir { margin-top: 10px; }
       main { padding: 18px 12px 60px; min-width: 0; }
