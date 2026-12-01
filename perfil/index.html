@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil de lectura · Astro Reader</title>
+  <meta name="description" content="Mira lo que lee en Astro Reader y síguele desde la app.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBF4EC">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Astro Reader">
+  <meta property="og:title" content="Un perfil de lectura en Astro Reader">
+  <meta property="og:description" content="Mira lo que lee y síguele desde la app.">
+  <meta property="og:image" content="https://astroreaderapp.github.io/img/compartir.png">
+  <style>
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    :root { --fondo: #FBF4EC; --texto: #4A3426; --suave: #8C7462; --coral: #E4623F; --lavanda: #8B7BC8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Inter, system-ui, sans-serif; }
+    .portada { height: 170px; background: linear-gradient(135deg, #6F5BA8, #C0607A, #E9875A); background-size: cover; background-position: center; }
+    .tarjeta { max-width: 480px; margin: -36px auto 0; background: var(--fondo); border-radius: 32px 32px 0 0; padding: 0 20px 40px; position: relative; }
+    .cabecera { display: flex; align-items: flex-end; gap: 14px; }
+    .foto { width: 104px; height: 104px; border-radius: 31px; border: 4px solid #fff; margin-top: -52px; overflow: hidden; flex: none;
+            background: linear-gradient(135deg, #F3D9C9, #D9A48B); display: grid; place-items: center; font-size: 52px; color: #fff;
+            box-shadow: 0 6px 18px rgba(58,42,32,.2); font-family: Outfit, sans-serif; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-family: Outfit, sans-serif; font-size: 26px; margin: 0; line-height: 1.15; }
+    .usuario { color: var(--suave); font-weight: 600; font-size: 14px; margin-top: 2px; }
+    .bio { font-size: 15px; line-height: 1.45; margin: 14px 0 0; white-space: pre-line; }
+    .contadores { display: flex; background: #fff; border-radius: 22px; padding: 14px 0; margin-top: 18px; box-shadow: 0 3px 10px rgba(58,42,32,.06); }
+    .contadores div { flex: 1; text-align: center; }
+    .contadores b { display: block; font-family: Outfit, sans-serif; font-size: 22px; }
+    .contadores span { font-size: 12px; color: var(--suave); }
+    .estante { display: flex; justify-content: space-between; gap: 12px; background: #fff; border-radius: 24px; padding: 16px; margin-top: 18px; box-shadow: 0 4px 12px rgba(58,42,32,.07); }
+    .estante figure { margin: 0; flex: 1; text-align: center; min-width: 0; }
+    .estante small { display: block; font-weight: 600; font-size: 11px; letter-spacing: .08em; margin-bottom: 8px; }
+    .libro { width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; background: linear-gradient(#8A5A44, #5E3A2A); object-fit: cover; box-shadow: 0 4px 8px rgba(58,42,32,.2); display: block; }
+    .hueco { width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; border: 1.5px dashed #D9C6B3; }
+    figcaption { font-size: 12px; color: var(--suave); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .botones { display: grid; gap: 10px; margin-top: 24px; }
+    .boton { display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px; border-radius: 26px; }
+    .principal { background: var(--coral); color: #fff; }
+    .secundario { background: #fff; color: var(--texto); border: 1px solid #EFE2D3; }
+    .privado, .mensaje { text-align: center; color: var(--suave); background: #fff; border-radius: 24px; padding: 22px; margin-top: 18px; line-height: 1.45; }
+    .marca { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 30px; color: var(--suave); font-size: 13px; text-decoration: none; }
+    .marca img { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <div class="portada" id="portada"></div>
+  <main class="tarjeta">
+    <div class="cabecera">
+      <div class="foto" id="foto">📚</div>
+      <div>
+        <h1 id="nombre">Astro Reader</h1>
+        <div class="usuario" id="usuario"></div>
+      </div>
+    </div>
+    <p class="bio" id="bio" hidden></p>
+    <div class="contadores" id="contadores" hidden>
+      <div><b id="leidos">0</b><span>Leídos</span></div>
+      <div><b id="seguidores">0</b><span>Seguidores</span></div>
+      <div><b id="seguidos">0</b><span>Seguidos</span></div>
+      <div><b id="racha">0</b><span>Racha 🔥</span></div>
+    </div>
+    <div class="estante" id="estante" hidden></div>
+    <div class="privado" id="privado" hidden>🔒 Esta cuenta es privada. Síguela desde la app para ver sus libros.</div>
+    <div class="mensaje" id="mensaje" hidden></div>
+
+    <div class="botones">
+      <a class="boton principal" id="abrir" href="#">Ver en Astro Reader</a>
+      <a class="boton secundario" href="https://play.google.com/store/apps/details?id=com.astroreader.app">Descargar gratis en Google Play</a>
+    </div>
+    <a class="marca" href="../index.html"><img src="../img/logo.webp" alt="">Astro Reader · tu biblioteca de bolsillo</a>
+  </main>
+
+  <script>
+    // Datos públicos de Supabase (la misma clave pública que trae la app: solo deja leer lo permitido).
+    const SUPABASE = 'https://ukjtwrjfysniveacxhww.supabase.co';
+    const CLAVE = 'sb_publishable_nprVKjoBaKpkXsDfUCJcQA_gnPBxlrh';
+    const AVATARES = { libros: '📚', luna: '🌙', zorro: '🦊', gato: '🐱', flor: '🌸', cafe: '☕', estrellas: '✨', mariposa: '🦋',
+      hongo: '🍄', oso: '🧸', girasol: '🌻', planeta: '🪐', rana: '🐸', vela: '🕯️', pluma: '🪶', corazon: '💌' };
+    const FONDOS = { atardecer: '#6F5BA8, #C0607A, #E9875A', lavanda: '#C9B8F0, #F3C6DC', durazno: '#FFD3B8, #F6A6A0',
+      menta: '#BFE8D6, #8FCBC4', cielo: '#A9D6F5, #C9C2F2', noche: '#1F2150, #3E3A7A, #7A5FA8', cafe: '#7A5845, #B98A62',
+      bosque: '#2F4A3A, #6E9A6A', valle: '#8FBF8A, #F2D68A', jardin: '#6E9A6A, #E8B4C8', sakura: '#2B2D5B, #E8A0BF' };
+
+    const $ = (id) => document.getElementById(id);
+    const usuario = (new URLSearchParams(location.search).get('u') || '').replace(/^@/, '').toLowerCase().replace(/[^a-z0-9._]/g, '');
+    const esImagen = (v) => typeof v === 'string' && v.startsWith('https://');
+
+    // Abre la app en el perfil; si no está instalada, Android lleva a Google Play.
+    $('abrir').href = 'intent://persona/' + usuario + '#Intent;scheme=astroreader;package=com.astroreader.app;end';
+    if (!/Android/i.test(navigator.userAgent)) $('abrir').href = 'astroreader://persona/' + usuario;
+
+    function libro(etiqueta, color, l) {
+      const fig = document.createElement('figure');
+      const s = document.createElement('small');
+      s.textContent = etiqueta; s.style.color = color; fig.append(s);
+      if (l && esImagen(l.portada)) { const img = document.createElement('img'); img.className = 'libro'; img.src = l.portada; img.alt = ''; fig.append(img); }
+      else if (l) { const d = document.createElement('div'); d.className = 'libro'; fig.append(d); }
+      else { const d = document.createElement('div'); d.className = 'hueco'; fig.append(d); }
+      const c = document.createElement('figcaption'); c.textContent = l ? l.titulo : ' '; fig.append(c);
+      return fig;
+    }
+
+    async function cargar() {
+      if (!usuario) { $('mensaje').textContent = 'Este enlace no tiene un perfil.'; $('mensaje').hidden = false; return; }
+      $('usuario').textContent = '@' + usuario;
+      try {
+        const r = await fetch(SUPABASE + '/rest/v1/rpc/perfil_publico', {
+          method: 'POST', headers: { apikey: CLAVE, Authorization: 'Bearer ' + CLAVE, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_usuario: usuario }),
+        });
+        const p = await r.json();
+        if (!r.ok || !p) { $('mensaje').textContent = 'No encontramos a @' + usuario + '.'; $('mensaje').hidden = false; return; }
+        document.title = p.nombre + ' (@' + p.usuario + ') · Astro Reader';
+        $('nombre').textContent = p.nombre;
+        if (p.bio) { $('bio').textContent = p.bio; $('bio').hidden = false; }
+        if (esImagen(p.foto)) { const img = document.createElement('img'); img.src = p.foto; img.alt = ''; $('foto').replaceChildren(img); }
+        else if (p.foto && p.foto.startsWith('avatar:')) $('foto').textContent = AVATARES[p.foto.slice(7)] || '📚';
+        else $('foto').textContent = (p.nombre || '·').trim().charAt(0).toUpperCase();
+        if (esImagen(p.portada)) $('portada').style.backgroundImage = 'url("' + encodeURI(p.portada) + '")';
+        else if (p.portada && FONDOS[p.portada.slice(6)]) $('portada').style.backgroundImage = 'linear-gradient(135deg, ' + FONDOS[p.portada.slice(6)] + ')';
+        $('leidos').textContent = p.libros_leidos; $('seguidores').textContent = p.seguidores;
+        $('seguidos').textContent = p.seguidos; $('racha').textContent = p.racha;
+        $('contadores').hidden = false;
+        if (p.visible && p.estante) {
+          const e = p.estante;
+          $('estante').append(
+            libro('ÚLTIMA', '#5E9A6A', e.ultima),
+            libro(e.actual && e.actual.progreso != null ? 'ACTUAL ' + e.actual.progreso + '%' : 'ACTUAL', '#E4623F', e.actual),
+            libro('PRÓXIMA', '#8B7BC8', e.proxima));
+          $('estante').hidden = false;
+        } else if (!p.visible) $('privado').hidden = false;
+      } catch (e) {
+        $('mensaje').textContent = 'No se pudo cargar el perfil. Revisa tu conexión.'; $('mensaje').hidden = false;
+      }
+    }
+    cargar();
+  </script>
+</body>
+</html>
