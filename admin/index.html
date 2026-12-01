@@ -121,6 +121,23 @@
     .opciones-dias button.activo { border-color: var(--acento); background: var(--acento-claro); color: var(--acento); }
     .ventana .acciones { justify-content: flex-end; margin-top: 18px; }
 
+    /* ---------- Regalar Pro (colores del Excel: mensual rosa, anual azul, de por vida lila) */
+    .paquetes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 4px; }
+    .paquete { border: 2px solid transparent; border-radius: 20px; padding: 16px 12px; text-align: center; font-weight: 600; }
+    .paquete .emoji { font-size: 26px; display: block; margin-bottom: 6px; }
+    .paquete small { display: block; font-weight: 400; color: var(--suave); margin-top: 2px; }
+    .paquete.pro_mensual { background: #FDE8F1; color: #72243E; }
+    .paquete.pro_anual { background: #E6F1FB; color: #0C447C; }
+    .paquete.pro_unico { background: #EEE9FF; color: #3C3489; }
+    .paquete.activo { border-color: currentColor; box-shadow: 0 4px 14px rgba(58, 42, 110, .12); }
+    .p-pro_mensual { background: #FDE8F1; color: #72243E; }
+    .p-pro_anual { background: #E6F1FB; color: #0C447C; }
+    .p-pro_unico { background: #EEE9FF; color: #3C3489; }
+    .p-entregado { background: var(--menta-claro); color: #0b6b4f; }
+    .p-pendiente { background: var(--amarillo-claro); color: #7a4a05; }
+    .resultado { border-radius: 16px; padding: 12px 14px; margin-top: 14px; }
+    @media (max-width: 760px) { .paquetes { grid-template-columns: 1fr; } }
+
     @media (max-width: 760px) {
       #panel { grid-template-columns: 1fr; }
       nav { position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 10; display: flex; padding: 6px;
@@ -157,6 +174,7 @@
       <button data-vista="buscar"><span class="ico">🔎</span><span class="texto-menu-s">Personas</span></button>
       <button data-vista="posts"><span class="ico">📚</span><span class="texto-menu-s">Publicaciones</span></button>
       <button data-vista="suspendidas"><span class="ico">⏸️</span><span class="texto-menu-s">Suspendidas</span></button>
+      <button data-vista="regalar"><span class="ico">🎁</span><span class="texto-menu-s">Regalar Pro</span></button>
       <button class="salir" id="botonSalir"><span class="ico">↩️</span>Salir</button>
     </nav>
     <main id="contenido"></main>
@@ -351,7 +369,7 @@
     }
 
     // ---------------------------------------------------------------- Navegación
-    const vistas = { inicio: verInicio, reportes: verReportes, buscar: verBuscar, posts: verPosts, suspendidas: verSuspendidas };
+    const vistas = { inicio: verInicio, reportes: verReportes, buscar: verBuscar, posts: verPosts, suspendidas: verSuspendidas, regalar: verRegalar };
     function ir(vista, ...args) {
       if (vista.startsWith('persona/')) { args = [vista.slice(8)]; vista = 'persona'; }
       const f = vista === 'persona' ? verPersona : vistas[vista] || verInicio;
@@ -568,6 +586,7 @@
             <div class="acciones">
               ${p.suspendida_hasta ? '<button class="boton chico menta" data-a="quitarSusp">Quitar suspensión</button>'
                                    : '<button class="boton chico amarillo" data-a="suspender">Suspender cuenta</button>'}
+              <button class="boton chico claro" data-a="regalar">🎁 Regalar Pro</button>
               ${p.bio ? '<button class="boton chico peligro" data-a="limpiar" data-que="bio">Quitar frase</button>' : ''}
               ${esImagen(p.foto) ? '<button class="boton chico peligro" data-a="limpiar" data-que="foto">Quitar foto</button>' : ''}
               ${esImagen(p.portada) ? '<button class="boton chico peligro" data-a="limpiar" data-que="portada">Quitar portada</button>' : ''}
@@ -610,6 +629,10 @@
       const p = window.__persona;
       try {
         switch (b.dataset.a) {
+          case 'regalar':
+            correoRegalo = p.correo || '';
+            ir('regalar');
+            return;
           case 'suspender': {
             const s = await pedirSuspension(p.nombre);
             if (!s) return;
@@ -717,6 +740,73 @@
           } catch (err) { avisar('No se pudo: ' + err.message); }
         };
       } catch (err) { fallo(err); }
+    }
+
+    // ---------------------------------------------------------------- Regalar Pro
+    const PAQUETES = {
+      pro_mensual: { emoji: '🌸', nombre: '1 mes' },
+      pro_anual: { emoji: '💙', nombre: '1 año' },
+      pro_unico: { emoji: '👑', nombre: 'De por vida' },
+    };
+    let correoRegalo = '';
+    async function verRegalar() {
+      let paquete = 'pro_mensual';
+      $('contenido').innerHTML = `<div class="cabeza"><div><h1>Regalar Pro</h1>
+        <div class="suave">Si ya tiene cuenta con ese correo, lo recibe al momento. Si no, se activa cuando la cree.</div></div></div>
+        <form class="tarjeta" id="formRegalo">
+          <label for="correoRegalo" style="margin-top:0">Correo de la persona</label>
+          <input id="correoRegalo" type="email" placeholder="correo@gmail.com" required>
+          <label>¿Qué le regalas?</label>
+          <div class="paquetes">${Object.entries(PAQUETES).map(([id, p]) => `<button type="button" class="paquete ${id} ${id === paquete ? 'activo' : ''}" data-paquete="${id}">
+            <span class="emoji">${p.emoji}</span>${p.nombre}<small>Astro Reader Pro</small></button>`).join('')}</div>
+          <button class="boton ancho" id="botonRegalar">🎁 Regalar</button>
+          <div id="resultadoRegalo"></div>
+        </form>
+        <div class="seccion-titulo">Regalos</div>
+        <div id="listaRegalos"><div class="vacio">Cargando…</div></div>`;
+      $('correoRegalo').value = correoRegalo;
+      correoRegalo = '';
+      $('formRegalo').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-paquete]');
+        if (!b) return;
+        paquete = b.dataset.paquete;
+        $('formRegalo').querySelectorAll('[data-paquete]').forEach((x) => x.classList.toggle('activo', x === b));
+      });
+      $('formRegalo').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const correo = $('correoRegalo').value.trim().toLowerCase();
+        const p = PAQUETES[paquete];
+        if (!(await confirmar('¿Regalar Pro?', `${p.emoji} ${p.nombre} de Astro Reader Pro para ${correo}.`, 'Regalar', false))) return;
+        $('botonRegalar').disabled = true;
+        try {
+          const r = await rpc('admin_regalar_pro', { p_correo: correo, p_paquete: paquete });
+          const mensajes = {
+            entregado: ['var(--menta-claro)', `🎉 ¡Listo! ${correo} ya tiene ${p.nombre} de Pro.`],
+            pendiente: ['var(--amarillo-claro)', `⏳ Guardado. ${correo} todavía no tiene cuenta: recibirá ${p.nombre} de Pro cuando la cree con ese correo.`],
+            correo_invalido: ['var(--rojo-claro)', 'Ese correo no es válido. Revísalo.'],
+          };
+          const [fondo, texto] = mensajes[r] || ['var(--rojo-claro)', 'Respuesta inesperada: ' + r];
+          $('resultadoRegalo').innerHTML = `<div class="resultado" style="background:${fondo}">${esc(texto)}</div>`;
+          if (r !== 'correo_invalido') $('correoRegalo').value = '';
+          cargarRegalos();
+        } catch (err) {
+          $('resultadoRegalo').innerHTML = `<div class="resultado" style="background:var(--rojo-claro)">No se pudo: ${esc(err.message)}</div>`;
+        } finally {
+          $('botonRegalar').disabled = false;
+        }
+      });
+      cargarRegalos();
+    }
+    async function cargarRegalos() {
+      try {
+        const lista = await rpc('admin_regalos');
+        $('listaRegalos').innerHTML = lista.length ? `<div class="tarjeta">${lista.map((g) => `<div class="comentario" style="align-items:center">
+          <div class="crece">${g.persona ? persona(g.persona, ' · ' + esc(g.correo)) : `<b>${esc(g.correo)}</b>`}
+            <div class="suave chico">Regalado el ${esc(fecha(g.creado))}${g.entregado ? ' · entregado el ' + esc(fecha(g.entregado)) : ''}</div></div>
+          <span class="pildora p-${esc(g.paquete)}">${PAQUETES[g.paquete]?.emoji || ''} ${esc(PAQUETES[g.paquete]?.nombre || g.paquete)}</span>
+          <span class="pildora ${g.entregado ? 'p-entregado">Entregado' : 'p-pendiente">Pendiente'}</span></div>`).join('')}</div>`
+          : vacio('🎁', 'Todavía no hay regalos.');
+      } catch (err) { $('listaRegalos').innerHTML = vacio('⚠️', err.message); }
     }
 
     arrancar();
