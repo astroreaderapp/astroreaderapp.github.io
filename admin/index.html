@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Moderación · Astro Reader</title>
   <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="theme-color" content="#F7F4FF">
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
   <!--
@@ -136,16 +137,18 @@
     .p-entregado { background: var(--menta-claro); color: #0b6b4f; }
     .p-pendiente { background: var(--amarillo-claro); color: #7a4a05; }
     .resultado { border-radius: 16px; padding: 12px 14px; margin-top: 14px; }
-    @media (max-width: 760px) { .paquetes { grid-template-columns: 1fr; } }
 
+    /* Pantallas angostas: el menú sigue a la izquierda, como una columna delgada (ícono + nombre corto). */
     @media (max-width: 760px) {
-      #panel { grid-template-columns: 1fr; }
-      nav { position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 10; display: flex; padding: 6px;
-            border-right: 0; border-top: 1px solid var(--borde); justify-content: space-around; }
-      nav .logo, nav .texto-menu, nav .salir { display: none; }
-      nav button { flex-direction: column; gap: 2px; width: auto; padding: 4px 8px; font-size: 11px; position: relative; }
-      nav .globo { position: absolute; top: 0; right: 2px; }
-      main { padding: 18px 14px 100px; }
+      #panel { grid-template-columns: 74px 1fr; }
+      nav { padding: 12px 4px; overflow-y: auto; }
+      nav .logo { display: none; }
+      nav button { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 10.5px; line-height: 1.15; text-align: center;
+                   position: relative; margin-bottom: 4px; }
+      nav .globo { position: absolute; top: 2px; right: 6px; font-size: 10px; padding: 0 5px; }
+      nav .salir { margin-top: 10px; }
+      main { padding: 18px 12px 60px; min-width: 0; }
+      .paquetes { grid-template-columns: 1fr; }
     }
   </style>
 </head>
