@@ -845,7 +845,6 @@
             ${numero('🗓️', 'var(--cielo-claro)', r.mes, 'nuevas en 30 días')}
             ${numero('👑', 'var(--acento-claro)', r.con_pro, 'con Pro')}
             ${numero('👥', 'var(--menta-claro)', r.en_comunidad, 'en la comunidad')}
-            ${numero('🔥', 'var(--rosa-claro)', r.activas_7d, 'entraron en 7 días')}
           </div>
           <form id="formCuentas" class="fila" style="margin-bottom:16px"><input id="textoCuentas" type="search" placeholder="Correo, nombre o @usuario" style="flex:1">
           <button class="boton">Buscar</button></form>
@@ -874,7 +873,7 @@
             <div class="inicial">${esc(inicial)}</div>
             <div class="datos">
               <div class="correo">${esc(c.correo || '(sin correo)')}</div>
-              <div class="suave chico">${c.nombre ? esc(c.nombre) + ' · ' : ''}Se registró el ${esc(fecha(c.creada))}${c.ultimo_ingreso ? ' · último ingreso ' + esc(fecha(c.ultimo_ingreso)) : ''}</div>
+              <div class="suave chico">${c.nombre ? esc(c.nombre) + ' · ' : ''}Se registró el ${esc(fecha(c.creada))}</div>
               <div class="pildoras">${pro}
                 ${c.usuario ? `<span class="pildora p-comunidad" style="cursor:pointer" data-persona="${esc(c.id)}">👥 @${esc(c.usuario)}</span>` : ''}
                 ${c.metodo === 'google' ? '<span class="pildora p-google">Google</span>' : ''}
