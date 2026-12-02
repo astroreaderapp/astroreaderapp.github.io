@@ -135,6 +135,19 @@
     .p-pro_anual { background: #E6F1FB; color: #0C447C; }
     .p-pro_unico { background: #EEE9FF; color: #3C3489; }
     .p-entregado { background: var(--menta-claro); color: #0b6b4f; }
+    .p-regalo { background: var(--amarillo-claro); color: #7a4a05; }
+    .p-sinpro { background: var(--fondo); color: var(--suave); }
+    .p-comunidad { background: var(--menta-claro); color: #0b6b4f; }
+    .p-google { background: var(--cielo-claro); color: #0c447c; }
+    .p-sinconfirmar { background: var(--amarillo-claro); color: #7a4a05; }
+    .cuenta { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--borde); }
+    .cuenta:first-child { border-top: 0; }
+    .cuenta .inicial { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 16px Outfit, sans-serif;
+                       background: var(--acento-claro); color: var(--acento); flex: none; }
+    .cuenta .datos { flex: 1; min-width: 0; }
+    .cuenta .correo { font-weight: 600; overflow-wrap: anywhere; }
+    .cuenta .pildoras { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .paginas { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 8px; }
     .p-pendiente { background: var(--amarillo-claro); color: #7a4a05; }
     .resultado { border-radius: 16px; padding: 12px 14px; margin-top: 14px; }
 
@@ -176,6 +189,7 @@
       <button data-vista="inicio"><span class="ico">🏠</span><span class="texto-menu-s">Inicio</span></button>
       <button data-vista="reportes"><span class="ico">🚩</span><span class="texto-menu-s">Reportes</span><span class="globo oculto" id="globoReportes"></span></button>
       <button data-vista="buscar"><span class="ico">🔎</span><span class="texto-menu-s">Personas</span></button>
+      <button data-vista="cuentas"><span class="ico">🪪</span><span class="texto-menu-s">Cuentas</span></button>
       <button data-vista="posts"><span class="ico">📚</span><span class="texto-menu-s">Publicaciones</span></button>
       <button data-vista="suspendidas"><span class="ico">⏸️</span><span class="texto-menu-s">Suspendidas</span></button>
       <button data-vista="regalar"><span class="ico">🎁</span><span class="texto-menu-s">Regalar Pro</span></button>
@@ -373,7 +387,7 @@
     }
 
     // ---------------------------------------------------------------- Navegación
-    const vistas = { inicio: verInicio, reportes: verReportes, buscar: verBuscar, posts: verPosts, suspendidas: verSuspendidas, regalar: verRegalar };
+    const vistas = { inicio: verInicio, reportes: verReportes, buscar: verBuscar, posts: verPosts, suspendidas: verSuspendidas, regalar: verRegalar, cuentas: verCuentas };
     function ir(vista, ...args) {
       if (vista.startsWith('persona/')) { args = [vista.slice(8)]; vista = 'persona'; }
       const f = vista === 'persona' ? verPersona : vistas[vista] || verInicio;
@@ -811,6 +825,75 @@
           <span class="pildora ${g.entregado ? 'p-entregado">Entregado' : 'p-pendiente">Pendiente'}</span></div>`).join('')}</div>`
           : vacio('🎁', 'Todavía no hay regalos.');
       } catch (err) { $('listaRegalos').innerHTML = vacio('⚠️', err.message); }
+    }
+
+    // ---------------------------------------------------------------- Cuentas (todas las registradas)
+    let textoCuentas = '';
+    let paginaCuentas = 0;
+    const NOMBRE_PRO = { pro_mensual: '🌸 Mensual', pro_anual: '💙 Anual', pro_unico: '👑 De por vida' };
+    async function verCuentas() {
+      cargando();
+      try {
+        const r = await rpc('admin_cuentas_resumen');
+        const numero = (ico, color, valor, texto) => `<div class="numero"><div class="ico" style="background:${color}">${ico}</div><b>${valor}</b><span>${texto}</span></div>`;
+        $('contenido').innerHTML = `<div class="cabeza"><div><h1>Cuentas</h1>
+          <div class="suave">Todas las personas que se hicieron una cuenta, tengan Pro o no. Las contraseñas nunca se pueden ver.</div></div></div>
+          <div class="tarjetas">
+            ${numero('🪪', 'var(--acento-claro)', r.total, 'cuentas en total')}
+            ${numero('✨', 'var(--rosa-claro)', r.hoy, 'nuevas hoy')}
+            ${numero('📅', 'var(--amarillo-claro)', r.semana, 'nuevas en 7 días')}
+            ${numero('🗓️', 'var(--cielo-claro)', r.mes, 'nuevas en 30 días')}
+            ${numero('👑', 'var(--acento-claro)', r.con_pro, 'con Pro')}
+            ${numero('👥', 'var(--menta-claro)', r.en_comunidad, 'en la comunidad')}
+            ${numero('🔥', 'var(--rosa-claro)', r.activas_7d, 'entraron en 7 días')}
+          </div>
+          <form id="formCuentas" class="fila" style="margin-bottom:16px"><input id="textoCuentas" type="search" placeholder="Correo, nombre o @usuario" style="flex:1">
+          <button class="boton">Buscar</button></form>
+          <div id="listaCuentas"><div class="vacio">Cargando…</div></div>`;
+        $('textoCuentas').value = textoCuentas;
+        $('formCuentas').addEventListener('submit', (e) => {
+          e.preventDefault();
+          textoCuentas = $('textoCuentas').value.trim();
+          paginaCuentas = 0;
+          cargarCuentas();
+        });
+        cargarCuentas();
+      } catch (err) { fallo(err); }
+    }
+    async function cargarCuentas() {
+      $('listaCuentas').innerHTML = '<div class="vacio">Cargando…</div>';
+      try {
+        const r = await rpc('admin_cuentas', { p_texto: textoCuentas, p_pagina: paginaCuentas });
+        const paginas = Math.max(1, Math.ceil(r.total / 50));
+        const filas = r.lista.map((c) => {
+          const inicial = (c.nombre || c.correo || '?').trim().charAt(0).toUpperCase();
+          const pro = c.pro
+            ? `<span class="pildora ${c.pro.origen === 'regalo' ? 'p-regalo' : 'p-' + esc(c.pro.paquete)}">${esc(NOMBRE_PRO[c.pro.paquete] || c.pro.paquete)}${c.pro.origen === 'regalo' ? ' · regalo' : ''}${c.pro.vence ? ' · hasta ' + esc(fecha(c.pro.vence)) : ''}</span>`
+            : '<span class="pildora p-sinpro">Sin Pro</span>';
+          return `<div class="cuenta">
+            <div class="inicial">${esc(inicial)}</div>
+            <div class="datos">
+              <div class="correo">${esc(c.correo || '(sin correo)')}</div>
+              <div class="suave chico">${c.nombre ? esc(c.nombre) + ' · ' : ''}Se registró el ${esc(fecha(c.creada))}${c.ultimo_ingreso ? ' · último ingreso ' + esc(fecha(c.ultimo_ingreso)) : ''}</div>
+              <div class="pildoras">${pro}
+                ${c.usuario ? `<span class="pildora p-comunidad" style="cursor:pointer" data-persona="${esc(c.id)}">👥 @${esc(c.usuario)}</span>` : ''}
+                ${c.metodo === 'google' ? '<span class="pildora p-google">Google</span>' : ''}
+                ${c.confirmada ? '' : '<span class="pildora p-sinconfirmar">Correo sin confirmar</span>'}
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+        $('listaCuentas').innerHTML = r.lista.length
+          ? `<div class="suave chico" style="margin-bottom:8px">${r.total} cuenta${r.total === 1 ? '' : 's'}${textoCuentas ? ' con «' + esc(textoCuentas) + '»' : ''}</div>
+             <div class="tarjeta">${filas}</div>
+             ${paginas > 1 ? `<div class="paginas">
+               <button class="boton claro" id="cuentasAntes" ${paginaCuentas === 0 ? 'disabled' : ''}>← Anteriores</button>
+               <span class="suave">Página ${paginaCuentas + 1} de ${paginas}</span>
+               <button class="boton claro" id="cuentasDespues" ${paginaCuentas + 1 >= paginas ? 'disabled' : ''}>Siguientes →</button></div>` : ''}`
+          : vacio('🪪', textoCuentas ? 'No hay cuentas con eso.' : 'Todavía no hay cuentas.');
+        $('cuentasAntes')?.addEventListener('click', () => { paginaCuentas--; cargarCuentas(); window.scrollTo(0, 0); });
+        $('cuentasDespues')?.addEventListener('click', () => { paginaCuentas++; cargarCuentas(); window.scrollTo(0, 0); });
+      } catch (err) { $('listaCuentas').innerHTML = vacio('⚠️', err.message); }
     }
 
     arrancar();
