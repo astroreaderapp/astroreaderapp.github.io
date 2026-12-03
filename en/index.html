@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Astro Reader · Your pocket library</title>
-  <meta name="description" content="Astro Reader turns your PDFs into a beautiful bookshelf that's comfortable to read on your Android. Text mode, highlights, notes, a reading streak and a community of readers.">
+  <meta name="description" content="Astro Reader turns your PDFs and EPUBs into a beautiful bookshelf that's comfortable to read on your Android. Text mode, highlights, notes, a reading streak, stats and a community of readers.">
   <meta name="theme-color" content="#F8F1EA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16172C" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="es" href="https://astroreaderapp.github.io/">
   <link rel="alternate" hreflang="en" href="https://astroreaderapp.github.io/en/">
   <link rel="preload" href="../fuentes/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../estilos.css?v=3">
+  <link rel="stylesheet" href="../estilos.css?v=4">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astroreaderapp.github.io/en/">
@@ -43,26 +43,36 @@
 
   <main id="contenido">
     <section class="hero">
+      <div class="fondo-hero" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="contenedor">
         <div>
-          <h1>Your pocket library.</h1>
-          <p class="subtitulo">Astro Reader turns your PDFs and EPUBs into a beautiful bookshelf that's comfortable to read on your Android. No account needed to read, no hassle.</p>
+          <p class="antetitulo">For reading on your Android</p>
+          <h1>Your <span class="resalte">pocket</span> library.</h1>
+          <p class="subtitulo">Astro Reader turns your PDFs and EPUBs into a beautiful bookshelf that’s comfortable to read. Highlight, keep your streak, see your stats and share what you read, if you want to.</p>
 
           <a class="boton" id="google-play" href="https://play.google.com/store/apps/details?id=com.astroreader.app">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
             Get it on Google Play
           </a>
-          <span class="nota-boton">For Android phones.</span>
+          <ul class="sellos" aria-label="In short">
+            <li>PDF and EPUB</li>
+            <li>No ads</li>
+            <li>No account needed to read</li>
+            <li>Free to start</li>
+          </ul>
         </div>
 
-        <div class="telefono-zona">
+        <div class="telefonos-hero">
+          <div class="telefono telefono-atras" aria-hidden="true">
+            <div class="pantalla"><img src="../img/comunidad/05-perfil-con-coronita.jpg" width="540" height="1095" alt="" loading="lazy"></div>
+          </div>
           <div class="telefono">
             <div class="pantalla">
-              <!-- App screenshots (own covers for public-domain books). They rotate automatically. -->
+              <!-- App screenshots (our own covers of public-domain books; sample people). They change on their own. -->
               <div class="capturas">
                 <img src="../img/captura-1.webp" width="575" height="1280" alt="The Astro Reader bookshelf with Rimas y leyendas, Don Quixote and Frankenstein">
-                <img src="../img/captura-2.webp" width="575" height="1280" alt="The same bookshelf with the Space style, at night with stars" loading="lazy">
-                <img src="../img/captura-3.webp" width="575" height="1280" alt="Screen for choosing the library style" loading="lazy">
+                <img src="../img/comunidad/01-comunidad-siguiendo.jpg" width="540" height="1095" alt="The community: posts about finished books with stars, emojis and favorite quotes" loading="lazy">
+                <img src="../img/captura-2.webp" width="575" height="1280" alt="The bookshelf with the Space style, at night with stars" loading="lazy">
               </div>
             </div>
           </div>
@@ -72,45 +82,156 @@
 
     <section aria-labelledby="t-funciones">
       <div class="contenedor">
-        <h2 class="titulo-seccion" id="t-funciones">Made for reading, your way</h2>
+        <h2 class="titulo-seccion" id="t-funciones">Made for reading comfortably</h2>
         <p class="intro-seccion">Everything you need to enjoy your books on your phone.</p>
 
         <div class="tarjetas">
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5" y="5" width="3.5" height="15" rx="0.8"/><rect x="9.5" y="3.5" width="3.5" height="16.5" rx="0.8"/><path d="M14.6 6.2l3.2-1 3.6 13.8-3.2 1z"/></svg></div>
-            <h3>Your shelf, your books</h3>
-            <p>Import your PDFs from your phone or Google Drive and see them on a bookshelf, with your progress on every cover.</p>
+            <h3>Your bookshelf, your books</h3>
+            <p>Import your PDFs and EPUBs from your phone or Google Drive and see them on a bookshelf with your progress on each book.</p>
           </article>
 
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l5-14 5 14M4.8 14h6.4"/><path d="M15 12.5c.6-1 1.6-1.5 2.8-1.5 1.8 0 2.7 1 2.7 2.7V19m0-3.3c-.5 2.2-1.7 3.3-3.4 3.3-1.4 0-2.3-.8-2.3-2 0-1.4 1.2-2.1 3.4-2.1h2.3"/></svg></div>
             <h3>Comfortable reading</h3>
-            <p>Text mode with adjustable font size, light, sepia and dark themes, and PDF mode whenever you need it.</p>
+            <p>Text mode with adjustable type, light, sepia, dark and bedtime themes, and PDF mode when you need it.</p>
           </article>
 
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.5-6.5 4.5v-16a1 1 0 0 1 1-1z"/></svg></div>
             <h3>Pick up where you left off</h3>
-            <p>The app remembers your last page and shows your current book as soon as you open it.</p>
+            <p>The app remembers your last page and shows your current book when you open it.</p>
           </article>
 
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><path d="M4 21.5h16"/></svg></div>
             <h3>Highlight and take notes</h3>
-            <p>Highlight your favorite lines in color, add notes to them and find them all in one place whenever you want.</p>
+            <p>Highlight your favorite lines in colors, add notes and find them all together whenever you want.</p>
           </article>
 
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4 0-7-2.8-7-6.6 0-3.3 2.4-5.4 3.6-7.9.4 1.6 1.2 2.7 2.4 3.4C11.4 6.4 13 4 15 2.5c-.2 3 1.4 4.6 2.6 6.3 1 1.4 1.4 2.8 1.4 4.6C19 18.2 16 21 12 21z"/><path d="M12 21c-1.7 0-3-1.2-3-2.9 0-1.8 1.6-2.7 2.3-4.1.9 1 1.5 1.3 2.3 1.4.8 1 1.4 1.7 1.4 2.7 0 1.7-1.3 2.9-3 2.9z"/></svg></div>
             <h3>Your reading streak</h3>
-            <p>A daily streak that helps you build a reading habit.</p>
+            <p>A daily streak and a goal per day, week or month to help you build a reading habit.</p>
           </article>
 
           <article class="tarjeta">
-            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4c.5-.2 1-.3 1.4-.3 2.3 0 4 1.8 4 4.4"/></svg></div>
-            <h3>A community of readers <span class="pronto">Coming soon</span></h3>
-            <p>Create your profile, follow your friends, see what they’re reading and react to their books. It’s optional: you decide what you share.</p>
+            <div class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></div>
+            <h3>Your reading journal</h3>
+            <p>Rate every book you finish, save your favorite quote and the song it reminds you of, and share your card.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque-doble" aria-labelledby="t-estante">
+      <div class="contenedor">
+        <div class="texto-bloque">
+          <p class="antetitulo">New <span class="pronto">Coming soon</span></p>
+          <h2 class="titulo-seccion" id="t-estante">Your shelf, your way</h2>
+          <p class="intro-seccion">Arrange each book the way you would at home: facing out to show off the cover, spine out, leaning on the one next to it or lying flat in a stack.</p>
+          <ul class="puntos">
+            <li><strong>Pretty mix:</strong> one tap and the app arranges your shelf for you.</li>
+            <li><strong>18 decorations</strong> to dress it up: plants, candles, a kitty, a record player and more.</li>
+            <li><strong>Real spines:</strong> in the cover’s color, as thick as the page count, or with a photo of your book’s spine.</li>
+            <li><strong>Seasonal styles</strong> for free, like Christmas and Halloween, with twinkling lights.</li>
+          </ul>
+        </div>
+
+        <!-- Shelf drawn with the same covers and decorations as the app -->
+        <div class="estante-demo" role="img" aria-label="A shelf with books facing out, spine out, leaning and stacked, with a little plant, a kitty, candles, a coffee mug and a record player">
+          <div class="repisa-demo">
+            <img class="libro-frente" src="../img/portadas/dracula.jpg" width="240" height="360" alt="">
+            <span class="lomo-demo" style="--c:#4F6D8F;--g:18px;--h:92%"><i>Jane Eyre</i></span>
+            <span class="lomo-demo" style="--c:#3F7A62;--g:14px;--h:86%"><i>Emma</i></span>
+            <span class="lomo-demo recargado" style="--c:#A9682E;--g:16px;--h:96%"><i>Ivanhoe</i></span>
+            <img class="adorno-demo" src="../img/adornos/plantita.svg" alt="">
+            <img class="libro-frente" src="../img/portadas/don-quijote.jpg" width="240" height="360" alt="">
+            <img class="adorno-demo" src="../img/adornos/gato.svg" alt="">
+          </div>
+          <div class="tabla-demo"></div>
+          <div class="repisa-demo">
+            <span class="pila-demo">
+              <i style="--c:#6E3B3B;--l:84%">The Count of Monte Cristo</i>
+              <i style="--c:#2E5E6E;--l:78%">Moby Dick</i>
+              <i style="--c:#6B5BA8;--l:72%">The Odyssey</i>
+            </span>
+            <img class="adorno-demo" src="../img/adornos/velas.svg" alt="">
+            <span class="lomo-demo" style="--c:#9B4D6B;--g:20px;--h:90%"><i>Little Women</i></span>
+            <span class="lomo-demo" style="--c:#2F4F6F;--g:15px;--h:97%"><i>Persuasion</i></span>
+            <img class="libro-frente" src="../img/portadas/frankenstein.jpg" width="240" height="360" alt="">
+            <img class="adorno-demo" src="../img/adornos/cafe.svg" alt="">
+          </div>
+          <div class="tabla-demo"></div>
+          <div class="repisa-demo">
+            <img class="adorno-demo" src="../img/adornos/tocadiscos.svg" alt="">
+            <img class="libro-frente" src="../img/portadas/rimas-y-leyendas.jpg" width="240" height="360" alt="">
+            <span class="lomo-demo" style="--c:#5E7A3A;--g:17px;--h:88%"><i>The Iliad</i></span>
+            <span class="lomo-demo recargado" style="--c:#7A5845;--g:15px;--h:94%"><i>Pride and Prejudice</i></span>
+            <img class="adorno-demo" src="../img/adornos/buho.svg" alt="">
+            <img class="adorno-demo" src="../img/adornos/globo.svg" alt="">
+          </div>
+          <div class="tabla-demo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comunidad-bloque" aria-labelledby="t-comunidad">
+      <div class="contenedor">
+        <p class="antetitulo">Optional</p>
+        <h2 class="titulo-seccion" id="t-comunidad">Read together</h2>
+        <p class="intro-seccion">Join the community to follow your friends, see what they finish reading and cheer on their streaks. If you don’t join, no one sees your profile.</p>
+
+        <div class="telefonos-fila">
+          <figure>
+            <div class="telefono"><div class="pantalla"><img src="../img/comunidad/01-comunidad-siguiendo.jpg" width="540" height="1095" alt="Community posts: Valeria finished Dracula with four and a half stars, Diego is on a 30-day streak" loading="lazy"></div></div>
+            <figcaption>React to and comment on the books they finish</figcaption>
+          </figure>
+          <figure>
+            <div class="telefono"><div class="pantalla"><img src="../img/comunidad/05-perfil-con-coronita.jpg" width="540" height="1095" alt="Valeria’s profile with her calling cards, 23 books read and a 30-day streak" loading="lazy"></div></div>
+            <figcaption>A profile with your books, your streak and your calling cards</figcaption>
+          </figure>
+          <figure>
+            <div class="telefono"><div class="pantalla"><img src="../img/comunidad/04-ranking-semanal.jpg" width="540" height="1095" alt="This week’s ranking with each person’s reading minutes" loading="lazy"></div></div>
+            <figcaption>A weekly ranking with the people you follow</figcaption>
+          </figure>
+        </div>
+        <p class="nota-centro">You decide what you share: your reviews and highlights stay private until you choose to show them. You can make your profile private, block and report.</p>
+      </div>
+    </section>
+
+    <section class="bloque-doble invertido" aria-labelledby="t-numeros">
+      <div class="contenedor">
+        <div class="texto-bloque">
+          <p class="antetitulo">New <span class="pronto">Coming soon</span></p>
+          <h2 class="titulo-seccion" id="t-numeros">See how you read</h2>
+          <p class="intro-seccion">Because Astro Reader is where you read your books, it knows your real pages and time. All free:</p>
+          <ul class="puntos">
+            <li>Your week, month or year in numbers, compared with the one before.</li>
+            <li>A calendar that fills in with the days you read.</li>
+            <li>Your year in covers, when you read the most and your records.</li>
+            <li>With Pro, <strong>Your year in books</strong>: an animated recap to share.</li>
+          </ul>
+        </div>
+
+        <div class="estadisticas-demo" aria-hidden="true">
+          <div class="demo-titulo">November in numbers</div>
+          <div class="demo-cifras">
+            <div style="--f:#EEE9FF"><b>18 h 40 min</b><small>reading · ▲ 24%</small></div>
+            <div style="--f:#E2F5EE"><b>1,284</b><small>pages</small></div>
+            <div style="--f:#FFF4D9"><b>4</b><small>books finished</small></div>
+            <div style="--f:#E6F1FB"><b>23 of 30</b><small>reading days</small></div>
+          </div>
+          <div class="demo-titulo">Your reading month</div>
+          <div class="demo-calendario">
+            <i></i><i></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i></i><i class="n4"></i>
+            <i class="n2"></i><i class="n3"></i><i></i><i class="n1"></i><i class="n4"></i><i class="n3"></i><i class="n2"></i>
+            <i class="n1"></i><i class="n4"></i><i class="n3"></i><i class="n2"></i><i></i><i class="n3"></i><i class="n4"></i>
+            <i class="n3"></i><i class="n2"></i><i class="n4"></i><i class="n1"></i><i class="n3"></i><i class="n2"></i><i class="n4"></i>
+            <i class="n2"></i><i class="n1"></i>
+          </div>
+          <div class="demo-pie">You read most late at night 🦉</div>
         </div>
       </div>
     </section>
@@ -122,14 +243,12 @@
         <ul class="extras">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/></svg><div><strong>Listen to your books</strong><span>A voice reads to you while a soft light follows the lines.</span></div></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg><div><strong>Free classics</strong><span>Download public-domain books without leaving the app.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg><div><strong>Reading journal</strong><span>Rate every book you finish, save your favorite quote and share your card.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-2.5 2.5-2.5 14.5 0 17M3.5 12h17"/><circle cx="8" cy="8.5" r="1"/><circle cx="16" cy="15.5" r="1"/></svg><div><strong>Library styles</strong><span>Dress up your shelf in wood, space, forest, sea and many more.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg><div><strong>Widgets</strong><span>Your current book, your streak and a bookshelf with your books on your home screen.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 3.5M16 6h3a3 3 0 0 1-3 3.5"/><path d="M12 12.5v4M8.5 20h7M10 16.5h4"/></svg><div><strong>Weekly ranking <span class="pronto">Coming soon</span></strong><span>Compare your reading minutes with the people you follow.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="6"/><path d="M12 9l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z"/></svg><div><strong>Calling cards <span class="pronto">Coming soon</span></strong><span>Earn badges by reading and show your favorites on your profile.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><div><strong>For bedtime and dyslexia</strong><span>A dark theme with amber text, and a font designed for dyslexia.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12.5h6M9 16h4"/></svg><div><strong>PDF and EPUB</strong><span>Read your books in the two most common formats.</span></div></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><div><strong>Stats and achievements</strong><span>See how much you read each week and unlock achievements.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-2.5 2.5-2.5 14.5 0 17M3.5 12h17"/><circle cx="8" cy="8.5" r="1"/><circle cx="16" cy="15.5" r="1"/></svg><div><strong>Library styles</strong><span>Dress your bookshelf in wood, space, forest, sea and many more.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg><div><strong>Widgets</strong><span>Your current book and your streak on your home screen, in three colors.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M9 8h6M9 11.5h4"/></svg><div><strong>Want to read</strong><span>Save the books you want to read someday, with their covers.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="6"/><path d="M12 9l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z"/></svg><div><strong>Calling cards and achievements</strong><span>Earn badges by reading and show your favorites on your profile.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><div><strong>For bedtime and dyslexia</strong><span>A dark theme with amber text and a font designed for dyslexia.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg><div><strong>Paper books</strong><span>Add the books you read on paper to your journal.</span></div></li>
         </ul>
       </div>
     </section>
@@ -144,6 +263,17 @@
             <p style="margin-top:14px"><a href="privacy.html">Read the privacy policy</a></p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="t-final">
+      <div class="contenedor">
+        <img src="../img/logo.webp" width="72" height="72" alt="">
+        <h2 id="t-final">Your next book is waiting.</h2>
+        <a class="boton" href="https://play.google.com/store/apps/details?id=com.astroreader.app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>
+          Get it on Google Play
+        </a>
       </div>
     </section>
   </main>

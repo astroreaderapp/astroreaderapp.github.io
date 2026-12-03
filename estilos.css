@@ -234,3 +234,119 @@ section { padding: 40px 0; }
   .boton { transition: transform 0.15s ease, box-shadow 0.15s ease; }
   a.boton:not([aria-disabled="true"]):hover { transform: translateY(-2px); }
 }
+
+/* ======================================================================
+   Página de inicio renovada (2 dic 2026): fondo con manchas suaves, dos
+   teléfonos, estante dibujado, comunidad, estadísticas y llamada final.
+   ====================================================================== */
+.antetitulo { font: 600 0.85rem 'Inter', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral-texto); margin: 0 0 10px; }
+.antetitulo .pronto { text-transform: none; letter-spacing: 0.02em; }
+.resalte { background: linear-gradient(transparent 62%, rgba(201, 153, 58, 0.35) 62%); padding: 0 0.08em; }
+
+/* Portada: manchas de color de fondo y dos teléfonos */
+.hero { position: relative; overflow: hidden; }
+.fondo-hero { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.fondo-hero span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; }
+.fondo-hero span:nth-child(1) { width: 420px; height: 420px; background: #E5DAFB; right: -80px; top: -60px; }
+.fondo-hero span:nth-child(2) { width: 320px; height: 320px; background: #FBE3CF; right: 260px; bottom: -120px; }
+.fondo-hero span:nth-child(3) { width: 260px; height: 260px; background: #D8EEF8; left: -100px; top: 120px; }
+@media (prefers-color-scheme: dark) { .fondo-hero span { opacity: 0.12; } }
+
+.sellos { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sellos li { font-size: 0.88rem; font-weight: 600; color: var(--texto-suave); background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 999px; padding: 6px 12px; }
+.sellos li::before { content: '\2713\00a0'; color: var(--dorado); }
+
+.telefonos-hero { position: relative; display: flex; justify-content: center; padding: 10px 0 20px; }
+.telefonos-hero .telefono { z-index: 1; }
+.telefonos-hero .telefono-atras { position: absolute; z-index: 0; width: min(230px, 58vw); transform: translate(-46%, 30px) rotate(-8deg); }
+@media (max-width: 899px) { .telefonos-hero .telefono-atras { display: none; } }
+
+/* Bloques de dos columnas (texto + dibujo) */
+.puntos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.puntos li { position: relative; padding-left: 28px; color: var(--texto-suave); }
+.puntos li::before {
+  content: ''; position: absolute; left: 0; top: 0.5em; width: 14px; height: 14px; background: var(--dorado);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.puntos strong { color: var(--titulo); }
+.bloque-doble .contenedor { display: grid; gap: 36px; align-items: center; }
+@media (min-width: 900px) {
+  .bloque-doble .contenedor { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .bloque-doble.invertido .texto-bloque { order: 2; }
+}
+
+/* Estante dibujado (mismos adornos y portadas de la app) */
+.estante-demo {
+  width: 100%; max-width: 440px; margin: 0 auto; padding: 22px 16px 6px; border-radius: 26px;
+  background: linear-gradient(180deg, #F6EBDD, #EAD6BF); box-shadow: var(--sombra), inset 0 0 0 1px rgba(74, 52, 38, 0.08);
+  --alto: 108px;
+}
+.repisa-demo { display: flex; align-items: flex-end; gap: 3px; height: calc(var(--alto) + 6px); padding: 0 6px; }
+.tabla-demo { height: 10px; border-radius: 3px; background: linear-gradient(#B07A4C, #8A5A35); box-shadow: 0 6px 8px -2px rgba(0, 0, 0, 0.25); margin-bottom: 20px; }
+.libro-frente {
+  width: calc(var(--alto) / 1.5); height: var(--alto); object-fit: cover; border-radius: 2px 5px 5px 2px; flex: none;
+  box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.2), 2px 3px 6px rgba(0, 0, 0, 0.28);
+}
+.lomo-demo {
+  position: relative; flex: none; width: var(--g); height: var(--h); background: var(--c); border-radius: 2px; overflow: hidden;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18), inset 2px 0 0 rgba(255, 255, 255, 0.16), 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+.lomo-demo::before, .lomo-demo::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: rgba(255, 228, 170, 0.7); }
+.lomo-demo::before { top: 8%; }
+.lomo-demo::after { bottom: 8%; }
+.lomo-demo i {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap;
+  font: 600 9.5px 'Outfit', sans-serif; color: #fff; max-width: calc(var(--alto) * 0.78); overflow: hidden; text-overflow: ellipsis;
+}
+.lomo-demo.recargado { transform-origin: bottom left; transform: rotate(-13deg); margin-left: calc(var(--alto) * 0.2); }
+.pila-demo { display: flex; flex-direction: column-reverse; align-items: center; flex: none; width: calc(var(--alto) * 0.86); }
+.pila-demo i {
+  display: block; width: var(--l); height: 15px; background: var(--c); border-radius: 2px; padding: 0 4px;
+  font: 600 8.5px/15px 'Outfit', sans-serif; color: #fff; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+.pila-demo i:nth-child(2) { margin-left: 6px; }
+.pila-demo i:nth-child(3) { margin-right: 4px; }
+.adorno-demo { flex: none; height: calc(var(--alto) * 0.71); width: auto; }
+@media (max-width: 420px) { .estante-demo { --alto: 80px; padding-left: 10px; padding-right: 10px; } .lomo-demo i { font-size: 8px; } }
+@media (max-width: 360px) { .estante-demo { --alto: 72px; } }
+
+/* Comunidad: tres teléfonos */
+.comunidad-bloque { text-align: center; background: linear-gradient(180deg, transparent, rgba(229, 218, 251, 0.45) 30%, rgba(229, 218, 251, 0.45) 70%, transparent); }
+@media (prefers-color-scheme: dark) {
+  .comunidad-bloque { background: linear-gradient(180deg, transparent, rgba(123, 108, 246, 0.08) 30%, rgba(123, 108, 246, 0.08) 70%, transparent); }
+}
+.comunidad-bloque .intro-seccion { max-width: 38em; margin-left: auto; margin-right: auto; }
+.telefonos-fila { display: flex; gap: 22px; justify-content: safe center; overflow-x: auto; padding: 26px 4px 24px; scroll-snap-type: x mandatory; }
+.telefonos-fila figure { margin: 0; flex: none; scroll-snap-align: center; }
+.telefonos-fila .telefono { width: 230px; border-radius: 38px; padding: 9px; }
+.telefonos-fila .pantalla { border-radius: 30px; }
+.telefonos-fila .pantalla img { object-position: top; }
+.telefonos-fila figcaption { max-width: 230px; margin: 14px auto 0; font: 600 0.98rem/1.35 'Outfit', sans-serif; color: var(--titulo); }
+@media (min-width: 900px) { .telefonos-fila figure:nth-child(2) { transform: translateY(-18px); } }
+.nota-centro { max-width: 40em; margin: 8px auto 0; color: var(--texto-suave); font-size: 0.95rem; }
+
+/* Estadísticas dibujadas */
+.estadisticas-demo { width: 100%; max-width: 400px; margin: 0 auto; background: #F4F0FB; border-radius: 26px; padding: 20px; box-shadow: var(--sombra); color: #2E2A55; }
+.demo-titulo { font: 700 1.05rem 'Outfit', sans-serif; margin: 4px 0 10px; color: #2E2A55; }
+.demo-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.demo-cifras div { background: var(--f); border-radius: 16px; padding: 12px; }
+.demo-cifras b { display: block; font: 700 1.25rem 'Outfit', sans-serif; }
+.demo-cifras small { color: #6E6585; font-size: 0.8rem; }
+.demo-calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; background: #fff; border-radius: 16px; padding: 12px; }
+.demo-calendario i { aspect-ratio: 1; border-radius: 6px; background: #F1EEF8; }
+.demo-calendario .n1 { background: #E1DAFA; }
+.demo-calendario .n2 { background: #C4B7F5; }
+.demo-calendario .n3 { background: #9F8CEE; }
+.demo-calendario .n4 { background: #6C5BD4; }
+.demo-pie { margin-top: 12px; font: 700 0.98rem 'Outfit', sans-serif; text-align: center; }
+
+/* Llamada final */
+.final { text-align: center; padding-top: 24px; }
+.final img { margin: 0 auto 16px; border-radius: 18px; box-shadow: var(--sombra); }
+.final h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 700; margin-bottom: 22px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .libro-frente, .adorno-demo, .lomo-demo:not(.recargado) { transition: transform 0.2s ease; }
+  .estante-demo .libro-frente:hover, .estante-demo .adorno-demo:hover, .estante-demo .lomo-demo:not(.recargado):hover { transform: translateY(-6px); }
+}
