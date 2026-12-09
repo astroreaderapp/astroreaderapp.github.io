@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu carta lectora · Descubre tu personalidad lectora · Astro Reader</title>
+  <meta name="description" content="Responde 32 preguntas y descubre cuál de las 16 personalidades lectoras es la tuya. Al final te llevas tu carta lectora en una imagen para compartir.">
+  <meta property="og:title" content="Tu carta lectora: descubre tu personalidad lectora">
+  <meta property="og:description" content="32 preguntas, 16 tipos y una carta para compartir. Un test de Astro Reader.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astroreaderapp.github.io/test/">
+  <meta property="og:image" content="https://astroreaderapp.github.io/img/compartir.png">
+  <meta name="theme-color" content="#1E1F45">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preload" href="../fuentes/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="test.css">
+</head>
+<body>
+  <!-- Cielo de fondo con estrellas (lo dibuja test.js) -->
+  <div class="cielo" aria-hidden="true"></div>
+
+  <header class="barra">
+    <a class="marca" href="../">
+      <img src="../img/logo.webp" width="40" height="40" alt="">
+      <span>Astro Reader</span>
+    </a>
+    <a class="enlace-play" href="https://play.google.com/store/apps/details?id=com.astroreader.app">Descargar la app</a>
+  </header>
+
+  <main>
+    <!-- ========== Portada ========== -->
+    <section id="inicio" class="vista">
+      <div class="portada">
+        <p class="sello">Test · 16 tipos</p>
+        <h1>Tu carta <em>lectora</em></h1>
+        <p class="bajada">¿Cómo es tu forma de leer? Responde 32 preguntas y descubre cuál de las 16 personalidades lectoras es la tuya, qué libro te toca y con quién te llevas mejor para platicar de libros.</p>
+        <button class="boton boton-grande" id="empezar" type="button">Descubrir mi tipo</button>
+        <p class="nota">Toma unos 5 minutos · no guardamos tus respuestas</p>
+      </div>
+
+      <!-- Repisa con adornos de la app bajo una constelación -->
+      <div class="repisa-portada" aria-hidden="true">
+        <svg class="constelacion-portada" viewBox="0 0 600 140"></svg>
+        <div class="fila-adornos"></div>
+        <div class="tabla"></div>
+      </div>
+
+      <section class="tipos" aria-labelledby="t-tipos">
+        <h2 id="t-tipos">Los 16 tipos</h2>
+        <p class="bajada-chica">¿Cuál de estas 16 personalidades eres? Solo lo descubres haciendo el test.</p>
+        <ul class="rejilla-tipos"></ul>
+      </section>
+    </section>
+
+    <!-- ========== Preguntas ========== -->
+    <section id="test" class="vista" hidden>
+      <div class="test-marco">
+        <div class="avance">
+          <svg class="constelacion-avance" viewBox="0 0 960 60" aria-hidden="true"></svg>
+          <p class="contador" aria-live="polite"></p>
+        </div>
+
+        <div class="ficha-pregunta">
+          <p class="eje-actual"></p>
+          <h2 class="pregunta" tabindex="-1"></h2>
+          <div class="opciones" role="group"></div>
+          <button class="atras" type="button">← Pregunta anterior</button>
+        </div>
+
+        <aside class="formandose" aria-label="Tu carta se está formando">
+          <p class="formandose-titulo">Tu carta se está formando</p>
+          <div class="medidores"></div>
+          <div class="por-ahora">
+            <img class="por-ahora-adorno" src="img/tipos/SCEP.png" width="60" height="60" alt="">
+            <p>Por ahora te pareces a<br><strong class="por-ahora-nombre">…</strong></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== Resultado ========== -->
+    <section id="resultado" class="vista" hidden>
+      <article class="carta">
+        <div class="carta-cielo">
+          <svg class="constelacion-resultado" viewBox="0 0 400 200" aria-hidden="true"></svg>
+          <img class="carta-adorno" src="img/tipos/SCEP.png" width="200" height="200" alt="">
+        </div>
+        <p class="carta-eres">Eres</p>
+        <h2 class="carta-nombre"></h2>
+        <p class="carta-lema"></p>
+        <ul class="carta-letras"></ul>
+
+        <div class="carta-porque">
+          <h3 class="porque-titulo"></h3>
+          <p class="porque-texto"></p>
+        </div>
+
+        <div class="carta-medidores"></div>
+
+        <div class="carta-detalle">
+          <h3>Tu carta en detalle</h3>
+          <ul class="detalle-lista"></ul>
+        </div>
+
+        <p class="carta-texto"></p>
+
+        <div class="carta-dos">
+          <div class="bloque-fuerzas">
+            <h3>Tus superpoderes</h3>
+            <ul class="carta-fuerzas"></ul>
+          </div>
+          <div class="bloque-reto">
+            <h3>Tu talón de Aquiles</h3>
+            <p class="carta-reto"></p>
+          </div>
+        </div>
+
+        <div class="carta-libro">
+          <div class="portada-libro"></div>
+          <div>
+            <h3>Tu libro</h3>
+            <p class="libro-titulo"></p>
+            <p class="libro-autor"></p>
+            <p class="libro-porque"></p>
+          </div>
+        </div>
+
+        <div class="mas-libros">
+          <h3>También te pueden gustar</h3>
+          <ul class="mas-libros-lista"></ul>
+        </div>
+
+        <div class="carta-afin">
+          <img class="afin-adorno" src="img/tipos/SCEP.png" width="64" height="64" alt="">
+          <div>
+            <h3>Te llevas de maravilla con</h3>
+            <p class="afin-nombre"></p>
+          </div>
+        </div>
+
+        <div class="carta-app">
+          <h3>En Astro Reader, lo tuyo es…</h3>
+          <p class="carta-funcion"></p>
+          <a class="insignia" href="https://play.google.com/store/apps/details?id=com.astroreader.app">
+            <img src="img/insignia-google-play.png" width="646" height="250" alt="Descargar en Google Play">
+          </a>
+          <p class="legal">Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
+        </div>
+      </article>
+
+      <div class="compartir">
+        <h3 class="compartir-titulo">Tu carta, lista para tus historias</h3>
+        <img class="vista-imagen" alt="Tu carta lectora como imagen" width="360" height="640">
+        <div class="botones">
+          <button class="boton" id="guardar" type="button">Guardar imagen</button>
+          <button class="boton boton-claro" id="compartir" type="button" hidden>Compartir</button>
+        </div>
+        <button class="enlace" id="repetir" type="button">Volver a hacer el test</button>
+        <button class="enlace" id="ver-todos" type="button">Ver los 16 tipos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Un test de <a href="../">Astro Reader</a>, la app para leer tus PDF y EPUB con calma. Es para divertirse: no es un estudio científico.</p>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

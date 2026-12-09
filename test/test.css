@@ -1,0 +1,254 @@
+/* Tu carta lectora · test de Astro Reader
+   Concepto: una carta astral, pero de lectura. El cielo índigo de Astro Reader de fondo y
+   fichas color crema como las tarjetas de préstamo de una biblioteca.
+   Elemento firma: constelaciones hechas con la estrella de cuatro puntas del logo, unidas con
+   líneas punteadas doradas (portada, barra de avance, carta del resultado e imagen final).
+   Paleta: índigo #1E1F45 / #2B2D5B (60), crema #F8F1EA (30), dorado #C9993A + el color de cada tipo (10).
+   Letras: Outfit (la de la marca) para títulos y botones; Inter para el texto corrido, igual que el sitio.
+   Qué NO es: un test genérico de revista con fondo blanco y fotos de stock. */
+
+@font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --noche: #1E1F45;
+  --indigo: #2B2D5B;
+  --crema: #F8F1EA;
+  --crema-2: #EFE4D6;
+  --dorado: #C9993A;
+  --dorado-claro: #E9C77E;
+  --tinta: #2E2440;
+  --tinta-suave: #6E5D66;
+  --tipo: #7B6CF6;
+  --tipo-claro: #E9E5FF;
+  --radio: 26px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 120% 70% at 50% 0%, #34377A 0%, var(--indigo) 40%, var(--noche) 100%) fixed;
+  color: #EDE7F3;
+  font: 400 1.0625rem/1.6 'Inter', system-ui, sans-serif;
+}
+.cielo { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.cielo i { position: absolute; border-radius: 50%; background: #FFF6E4; }
+header, main, footer { position: relative; z-index: 1; }
+
+h1, h2, h3, .boton, .sello { font-family: 'Outfit', system-ui, sans-serif; }
+img { max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--dorado-claro); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- Barra ---------- */
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 1080px; margin: 0 auto; padding: 16px 20px; }
+.marca { display: flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; font: 700 1.15rem 'Outfit', sans-serif; }
+.marca img { border-radius: 11px; }
+.enlace-play { color: var(--dorado-claro); font: 600 0.95rem 'Outfit', sans-serif; text-decoration: none; padding: 10px 16px; border: 2px solid rgba(233, 199, 126, 0.5); border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px;
+  border: 0; border-radius: 999px; background: var(--dorado-claro); color: var(--noche);
+  font-weight: 700; font-size: 1.1rem; text-decoration: none;
+  box-shadow: 0 5px 0 #9C7426;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.boton:active { transform: translateY(3px); box-shadow: 0 2px 0 #9C7426; }
+.boton-grande { min-height: 62px; font-size: 1.25rem; padding: 0 40px; }
+.boton-claro { background: var(--crema); box-shadow: 0 5px 0 #BFAE9A; }
+.enlace { background: none; border: 0; color: var(--dorado-claro); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; padding: 0 8px; }
+
+/* ---------- Portada ---------- */
+.portada { max-width: 720px; margin: 0 auto; padding: 40px 22px 10px; text-align: center; }
+.sello {
+  display: inline-block; margin: 0 0 18px; padding: 7px 18px; border: 2px dashed var(--dorado-claro); border-radius: 999px;
+  color: var(--dorado-claro); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem;
+}
+h1 { margin: 0; font-size: clamp(3rem, 13vw, 6.2rem); line-height: 0.95; letter-spacing: -0.03em; color: #FFF; }
+h1 em { font-style: normal; color: var(--dorado-claro); display: inline-block; transform: rotate(-3deg); }
+.bajada { max-width: 560px; margin: 22px auto 30px; font-size: 1.15rem; color: #D9D2E6; }
+.nota { margin: 16px 0 0; font-size: 0.9rem; color: #A9A2C2; }
+
+.repisa-portada { max-width: 640px; margin: 30px auto 0; padding: 0 20px; }
+.constelacion-portada { display: block; width: 100%; height: auto; }
+.fila-adornos { display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 16px); margin-top: -6px; }
+.fila-adornos img { flex: 1 1 0; min-width: 0; max-width: 78px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3)); }
+.fila-adornos img:nth-child(odd) { transform: translateY(-4px); }
+.tabla { height: 14px; border-radius: 6px; background: linear-gradient(#B07A4C, #8A5A35); box-shadow: 0 10px 16px -4px rgba(0, 0, 0, 0.45); }
+
+/* ---------- Los 16 tipos ---------- */
+.tipos { max-width: 1080px; margin: 70px auto 0; padding: 0 20px 40px; }
+.tipos h2 { text-align: center; font-size: clamp(2rem, 7vw, 3rem); margin: 0; color: #FFF; }
+.bajada-chica { text-align: center; color: #C9C1D9; max-width: 560px; margin: 10px auto 24px; }
+.ejes-explicados { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.eje-ficha { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 14px 16px; }
+.eje-ficha strong { font-family: 'Outfit', sans-serif; color: var(--dorado-claro); display: block; font-size: 1.05rem; }
+.eje-ficha span { color: #D9D2E6; font-size: 0.95rem; }
+.eje-ficha b { color: #FFF; }
+
+.rejilla-tipos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (min-width: 700px) { .rejilla-tipos { grid-template-columns: repeat(4, 1fr); } }
+.tipo-ficha {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px 14px;
+  border: 0; border-radius: 22px; background: var(--crema); color: var(--tinta); text-align: center;
+  box-shadow: 0 6px 0 var(--c, var(--dorado));
+  transition: transform 0.15s ease;
+}
+.tipo-ficha img { width: 76px; height: 76px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15)); }
+.tipo-ficha strong { font: 700 1.1rem 'Outfit', sans-serif; }
+.tipo-ficha span { font: 600 0.8rem 'Outfit', sans-serif; letter-spacing: 0.2em; color: var(--c); }
+
+/* ---------- Preguntas ---------- */
+.test-marco { max-width: 1000px; margin: 0 auto; padding: 10px 18px 40px; display: grid; gap: 20px; }
+@media (min-width: 900px) { .test-marco { grid-template-columns: 1fr 300px; align-items: start; } .avance { grid-column: 1 / -1; } }
+.avance { text-align: center; }
+.constelacion-avance { width: 100%; height: auto; display: block; }
+.contador { margin: 6px 0 0; font: 600 0.95rem 'Outfit', sans-serif; color: var(--dorado-claro); letter-spacing: 0.08em; }
+
+.ficha-pregunta {
+  position: relative; background: var(--crema); color: var(--tinta); border-radius: var(--radio);
+  padding: 30px 24px 22px; box-shadow: 8px 8px 0 rgba(201, 153, 58, 0.55);
+}
+/* Agujero de ficha de biblioteca */
+.ficha-pregunta::before { content: ''; position: absolute; top: 14px; left: 50%; width: 46px; height: 10px; margin-left: -23px; border-radius: 6px; background: var(--crema-2); }
+.eje-actual { margin: 6px 0 4px; font: 600 0.85rem 'Outfit', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tipo); }
+.pregunta { margin: 0 0 22px; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.15; color: var(--indigo); outline: none; }
+.opciones { display: grid; gap: 12px; }
+.opcion {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 14px 18px;
+  border: 2px solid #DCCFBF; border-radius: 18px; background: #FFFCF8; color: var(--tinta);
+  font-size: 1.05rem; text-align: left; transition: border-color 0.12s ease, transform 0.12s ease, background 0.12s ease;
+}
+.opcion:hover { border-color: var(--dorado); transform: translateX(3px); }
+.opcion .letra {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--crema-2); font: 700 1rem 'Outfit', sans-serif; color: var(--indigo);
+}
+.opcion.elegida { border-color: var(--indigo); background: #F1ECFF; }
+.opcion.elegida .letra { background: var(--indigo); color: #FFF; }
+.atras { margin-top: 16px; background: none; border: 0; color: var(--tinta-suave); min-height: 44px; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+.atras[disabled] { visibility: hidden; }
+
+.formandose { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radio); padding: 20px; }
+.formandose-titulo { margin: 0 0 14px; font: 700 1.05rem 'Outfit', sans-serif; color: #FFF; }
+.medidor { margin-bottom: 14px; }
+.medidor-extremos { display: flex; justify-content: space-between; font: 600 0.85rem 'Outfit', sans-serif; color: #CFC7E0; }
+.medidor-extremos .gana { color: var(--dorado-claro); }
+.medidor-riel { position: relative; height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.14); }
+.medidor-punto { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; transition: left 0.5s cubic-bezier(.2, .9, .3, 1.3); }
+.por-ahora { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(233, 199, 126, 0.4); }
+.por-ahora p { margin: 0; color: #CFC7E0; font-size: 0.95rem; line-height: 1.35; }
+.por-ahora strong { font: 700 1.2rem 'Outfit', sans-serif; color: #FFF; }
+.por-ahora img { transition: transform 0.3s ease; }
+/* En el celular, "tu carta se está formando" va arriba de la pregunta y en chiquito, para verla cambiar */
+@media (max-width: 899px) {
+  .avance { order: 0; }
+  .formandose { order: 1; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+  .formandose-titulo { display: none; }
+  .medidores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .medidor { margin: 0; }
+  .medidor-extremos { font-size: 0.68rem; }
+  .medidor-riel { height: 5px; margin-top: 4px; }
+  .medidor-punto { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+  .por-ahora { margin: 0; padding: 0 0 0 10px; border: 0; border-left: 1px dashed rgba(233, 199, 126, 0.4); flex-direction: column; gap: 2px; text-align: center; width: 92px; }
+  .por-ahora img { width: 42px; height: auto; }
+  .por-ahora p { font-size: 0.68rem; }
+  .por-ahora strong { font-size: 0.85rem; }
+  .ficha-pregunta { order: 2; }
+}
+
+/* ---------- Resultado ---------- */
+#resultado { max-width: 1000px; margin: 0 auto; padding: 10px 18px 40px; display: grid; gap: 28px; }
+@media (min-width: 900px) { #resultado { grid-template-columns: 1fr 340px; align-items: start; } .compartir { position: sticky; top: 20px; } }
+.carta {
+  position: relative; overflow: hidden; background: var(--crema); color: var(--tinta); border-radius: 32px;
+  padding: 0 24px 28px; box-shadow: 10px 10px 0 var(--tipo);
+}
+.carta-cielo {
+  position: relative; margin: 0 -24px; height: 260px; display: grid; place-items: end center;
+  background: radial-gradient(circle at 50% 70%, var(--tipo) 0%, transparent 60%), linear-gradient(180deg, var(--noche), var(--indigo));
+  border-bottom: 4px dashed var(--dorado);
+}
+.constelacion-resultado { position: absolute; inset: 10px 10px auto; width: calc(100% - 20px); height: 200px; }
+.carta-adorno { position: relative; width: 180px; height: auto; margin-bottom: -40px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3)); }
+.carta-eres { margin: 54px 0 0; text-align: center; font: 600 1rem 'Outfit', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tinta-suave); }
+.carta-nombre { margin: 2px 0 6px; text-align: center; font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1; color: var(--tipo); letter-spacing: -0.02em; }
+.carta-lema { margin: 0 auto 18px; max-width: 440px; text-align: center; font-size: 1.1rem; color: var(--tinta-suave); }
+.carta-letras { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 22px; }
+.carta-letras li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--tipo-claro); font: 600 0.95rem 'Outfit', sans-serif; color: var(--tinta); }
+.carta-letras b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--tipo); color: #FFF; }
+
+.carta-medidores { display: grid; gap: 14px; margin: 0 0 22px; }
+.carta-medidores[hidden] { display: none; }
+.barra-eje-nombres { display: flex; justify-content: space-between; font: 600 0.9rem 'Outfit', sans-serif; color: var(--tinta-suave); }
+.barra-eje-nombres .gana { color: var(--tinta); }
+.barra-eje-riel { position: relative; height: 14px; margin-top: 5px; border-radius: 7px; background: var(--crema-2); overflow: hidden; }
+.barra-eje-relleno { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--tipo); transition: width 0.8s ease; }
+.barra-eje-pct { font: 700 0.9rem 'Outfit', sans-serif; color: var(--tipo); }
+
+.carta-texto { font-size: 1.1rem; margin: 0 0 22px; }
+.carta h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--indigo); }
+.carta-dos { display: grid; gap: 14px; margin-bottom: 18px; }
+@media (min-width: 600px) { .carta-dos { grid-template-columns: 1.3fr 1fr; } }
+.bloque-fuerzas, .bloque-reto, .carta-libro, .carta-afin, .carta-app { background: #FFFCF8; border: 2px solid #E6D9C8; border-radius: 20px; padding: 16px 18px; }
+.carta-fuerzas { margin: 0; padding: 0; list-style: none; }
+.carta-fuerzas li { display: flex; gap: 8px; margin-bottom: 4px; }
+.carta-fuerzas li::before { content: ''; flex: none; width: 14px; height: 14px; margin-top: 6px; background: var(--dorado); clip-path: path('M7 0C7.4 4.2 9.8 6.6 14 7C9.8 7.4 7.4 9.8 7 14C6.6 9.8 4.2 7.4 0 7C4.2 6.6 6.6 4.2 7 0Z'); }
+.carta-reto { margin: 0; }
+.carta-libro, .carta-afin { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.portada-libro { flex: none; width: 74px; height: 110px; border-radius: 4px 8px 8px 4px; background: var(--tipo); box-shadow: inset 5px 0 0 rgba(0, 0, 0, 0.2), 3px 4px 10px rgba(0, 0, 0, 0.2); overflow: hidden; display: grid; place-items: center; padding: 8px; color: #FFF; font: 700 0.72rem/1.15 'Outfit', sans-serif; text-align: center; }
+.portada-libro img { width: 100%; height: 100%; object-fit: cover; margin: -8px; width: calc(100% + 16px); height: calc(100% + 16px); max-width: none; }
+.libro-titulo { margin: 0; font: 700 1.25rem 'Outfit', sans-serif; color: var(--tinta); }
+.libro-autor { margin: 0; color: var(--tinta-suave); }
+.afin-nombre { margin: 0; font: 700 1.25rem 'Outfit', sans-serif; color: var(--tipo); }
+.carta-app { background: var(--indigo); border-color: var(--indigo); color: #EDE7F3; text-align: center; }
+.carta-app h3 { color: var(--dorado-claro); }
+.carta-funcion { margin: 0 0 14px; font-size: 1.05rem; }
+.insignia { display: inline-block; padding: 8px; }
+.insignia img { width: 190px; height: auto; display: block; }
+.legal { margin: 4px 0 0; font-size: 0.72rem; color: #A9A2C2; }
+
+.compartir { text-align: center; display: grid; justify-items: center; gap: 12px; }
+.compartir-titulo { margin: 0; font-size: 1.3rem; color: #FFF; }
+.vista-imagen { width: min(300px, 80vw); height: auto; border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); background: var(--noche); aspect-ratio: 9 / 16; }
+.botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+
+/* ---------- Pie ---------- */
+.pie { max-width: 680px; margin: 0 auto; padding: 30px 20px 50px; text-align: center; color: #A9A2C2; font-size: 0.9rem; }
+.pie a { color: var(--dorado-claro); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+.medidor-extremos i { font-style: normal; }
+@media (max-width: 899px) { .medidor-extremos i { display: none; } .medidor-extremos { font-size: 0.8rem; } }
+.vista[hidden], [hidden] { display: none !important; }
+
+/* Por qué el nombre, detalle por eje y por qué el libro */
+.carta-porque { margin: 0 0 22px; padding: 18px 20px 18px 22px; border-radius: 20px; background: var(--tipo-claro); border-left: 6px solid var(--tipo); }
+.carta-porque h3 { margin: 0 0 6px; color: var(--tipo); }
+.porque-texto { margin: 0; font-size: 1.1rem; line-height: 1.5; color: var(--tinta); }
+.carta-detalle { margin: 0 0 22px; padding: 16px 18px; border: 2px dashed #DCCFBF; border-radius: 20px; }
+.detalle-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.detalle-lista li { line-height: 1.45; }
+.detalle-lista strong { font-family: 'Outfit', sans-serif; color: var(--tipo); }
+.carta-libro { align-items: flex-start; }
+.libro-porque { margin: 8px 0 0; font-size: 0.98rem; line-height: 1.45; color: var(--tinta); }
+
+/* Portada del libro y "También te pueden gustar" */
+.portada-libro { width: 92px; height: 138px; padding: 0; background: var(--tipo); }
+.portada-libro img { width: 100%; height: 100%; object-fit: cover; margin: 0; max-width: none; display: block; }
+.portada-libro span, .mini-portada span { padding: 8px; }
+.mas-libros { margin: 0 0 14px; background: #FFFCF8; border: 2px solid #E6D9C8; border-radius: 20px; padding: 16px 18px; }
+.mas-libros-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mas-libros-lista li { display: flex; flex-direction: column; gap: 3px; font-size: 0.82rem; line-height: 1.25; }
+.mas-libros-lista strong { font: 700 0.9rem/1.2 'Outfit', sans-serif; color: var(--tinta); }
+.mas-libros-lista span { color: var(--tinta-suave); }
+.mini-portada { width: 100%; aspect-ratio: 2 / 3; border-radius: 4px 7px 7px 4px; overflow: hidden; background: var(--tipo); color: #FFF; display: grid; place-items: center; text-align: center; font: 700 0.75rem/1.15 'Outfit', sans-serif; box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.2), 3px 4px 10px rgba(0, 0, 0, 0.18); margin-bottom: 4px; }
+.mini-portada img { width: 100%; height: 100%; object-fit: cover; display: block; }

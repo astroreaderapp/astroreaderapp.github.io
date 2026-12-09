@@ -241,7 +241,7 @@ section { padding: 40px 0; }
    ====================================================================== */
 .antetitulo { font: 600 0.85rem 'Inter', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral-texto); margin: 0 0 10px; }
 .antetitulo .pronto { text-transform: none; letter-spacing: 0.02em; }
-.resalte { background: linear-gradient(transparent 62%, rgba(201, 153, 58, 0.35) 62%); padding: 0 0.08em; }
+.resalte { } /* antes tenía un subrayado dorado tipo marcatextos; ella lo quitó (9 dic 2026) */
 
 /* Portada: manchas de color de fondo y dos teléfonos */
 .hero { position: relative; overflow: hidden; }
@@ -350,3 +350,16 @@ section { padding: 40px 0; }
   .libro-frente, .adorno-demo, .lomo-demo:not(.recargado) { transition: transform 0.2s ease; }
   .estante-demo .libro-frente:hover, .estante-demo .adorno-demo:hover, .estante-demo .lomo-demo:not(.recargado):hover { transform: translateY(-6px); }
 }
+
+/* Acceso al test "Tu carta lectora" (9 dic 2026) */
+.cabecera .contenedor > .enlace-test { margin-left: auto; margin-right: 8px; padding: 8px 16px; border-radius: 999px; background: var(--indigo); color: #FFF; font: 600 0.9rem 'Outfit', sans-serif; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.banda-test { text-align: center; background: linear-gradient(180deg, #2B2D5B, #1E1F45); color: #EDE7F3; border-radius: var(--radio); max-width: var(--ancho); margin: 0 auto; }
+.banda-test .contenedor { padding-top: 48px; padding-bottom: 52px; }
+.banda-test .titulo-seccion { color: #FFF; }
+.banda-test .antetitulo { color: #E9C77E; }
+.banda-test .intro-seccion { color: #D9D2E6; max-width: 36em; margin-left: auto; margin-right: auto; }
+.banda-test .boton { margin-top: 10px; }
+.banda-test-imagenes { display: flex; justify-content: center; gap: clamp(6px, 2vw, 18px); margin-bottom: 18px; }
+.banda-test-imagenes img { width: clamp(52px, 13vw, 92px); height: auto; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35)); }
+.banda-test-imagenes img:nth-child(even) { transform: translateY(10px); }
+@media (max-width: 1120px) { .banda-test { margin: 0 16px; } }
