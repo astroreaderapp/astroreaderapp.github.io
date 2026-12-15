@@ -8,6 +8,8 @@
   const MAX = {};
   EJES.forEach((e) => (MAX[e.id] = PREGUNTAS.filter((p) => p.eje === e.id).reduce((s, p) => s + Math.max(...p.o.map((o) => o[1])), 0)));
   const PLAY = 'https://play.google.com/store/apps/details?id=com.astroreader.app';
+  // Abierto desde la app (botón «Hacer el test» del perfil): al terminar, regresa solo a la app con el resultado.
+  const DESDE_APP = new URLSearchParams(location.search).get('desde') === 'app';
   const $ = (s, r = document) => r.querySelector(s);
   const ns = 'http://www.w3.org/2000/svg';
 
@@ -278,6 +280,11 @@
     $('.carta-funcion').textContent = t.funcion;
     // Enlace a la app: astroreader://personalidad/CODIGO (en Android, con regreso a Google Play si no está instalada).
     $('#poner-perfil').href = 'intent://personalidad/' + codigo + '#Intent;scheme=astroreader;package=com.astroreader.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
+    if (DESDE_APP) {
+      $('#poner-perfil').textContent = 'Volver a Astro Reader con mi resultado';
+      // Justo después de la última respuesta (el navegador aún cuenta el toque) se abre la app sola.
+      if (pct) setTimeout(() => (location.href = $('#poner-perfil').href), 1600);
+    }
     $('.compartir-titulo').textContent = pct ? 'Tu carta, lista para tus historias' : 'La carta de ' + t.nombre;
     ver('resultado');
     imagenActual = null;
