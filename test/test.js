@@ -217,11 +217,13 @@
     const src = typeof p === 'string' && p.startsWith('local:') ? '../img/portadas/' + p.slice(6) : 'https://covers.openlibrary.org/b/id/' + p + '-M.jpg';
     return '<img src="' + src + '" alt="Portada de ' + l[0] + '" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:this.alt.replace(\'Portada de \',\'\')}))">';
   }
-  // El libro principal depende de tus respuestas: así dos personas del mismo tipo pueden recibir libros distintos.
-  function elegirLibro(total) {
-    let h = 7;
-    respuestas.forEach((r, i) => { if (r !== null) h = (h * 31 + (r + 1) * (i + 3)) % 100003; });
-    return h % total;
+  // Cada libro tiene un perfil (% de Maratón, Compartida, Emoción y Plan). Se ordenan del más parecido
+  // a tus porcentajes al menos parecido: el primero es tu libro y los 3 siguientes, las recomendaciones.
+  function librosOrdenados(codigo, pct) {
+    const libros = window.LIBROS[codigo];
+    if (!pct) return libros.slice();
+    const distancia = (l) => EJES.reduce((s, e, i) => s + Math.abs(pct[e.id] - l[4][i]), 0);
+    return libros.map((l, i) => [l, distancia(l), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map((x) => x[0]);
   }
 
   function mostrarResultado(codigo, pct) {
@@ -263,15 +265,14 @@
     $('.carta-texto').textContent = t.texto;
     $('.carta-fuerzas').innerHTML = t.fuerzas.map((f) => `<li>${f}</li>`).join('');
     $('.carta-reto').textContent = t.reto;
-    const libros = window.LIBROS[codigo];
-    const n = elegirLibro(libros.length);
-    const libro = libros[n];
+    const libros = librosOrdenados(codigo, pct);
+    const libro = libros[0];
     $('.portada-libro').innerHTML = portadaHTML(libro);
     $('.libro-titulo').textContent = libro[0];
     $('.libro-autor').textContent = libro[1];
     $('.libro-porque').textContent = libro[2];
     $('.mas-libros-lista').innerHTML = libros
-      .filter((_, i) => i !== n)
+      .slice(1, 4)
       .map((l) => `<li><div class="mini-portada">${portadaHTML(l)}</div><strong>${l[0]}</strong><span>${l[1]}</span></li>`)
       .join('');
     const afin = TIPOS[t.afin];
@@ -369,7 +370,7 @@
   async function hacerImagen(codigo, pct, conPortada = true) {
     const t = TIPOS[codigo];
     await Promise.all([document.fonts.load('700 100px Outfit'), document.fonts.load('600 40px Outfit'), document.fonts.load('400 40px Inter')]);
-    const libro = window.LIBROS[codigo][elegirLibro(window.LIBROS[codigo].length)];
+    const libro = librosOrdenados(codigo, pct)[0];
     const [adorno, logo, portada] = await Promise.all([
       cargar(`img/tipos/${codigo}.png`),
       cargar('../img/logo.webp'),
