@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Te invitan a Astro Reader · 1 mes de Pro para las dos cuentas</title>
+  <meta name="description" content="Descarga Astro Reader con esta invitación, únete a la comunidad y las dos cuentas ganan 1 mes de Pro.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1E1F45">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Astro Reader">
+  <meta property="og:title" content="Te invitan a leer en Astro Reader 📚">
+  <meta property="og:description" content="Descárgala con esta invitación y las dos cuentas ganan 1 mes de Pro.">
+  <meta property="og:image" content="https://astroreaderapp.github.io/img/compartir.png">
+  <style>
+    /* Invitación: el mismo cielo índigo del test con una ficha crema al centro.
+       Elemento firma: la estrella de cuatro puntas del logo en los pasos y en el sello del regalo. */
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('../fuentes/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Outfit'; src: url('../fuentes/outfit-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    :root { --noche: #1E1F45; --indigo: #2B2D5B; --crema: #F8F1EA; --dorado: #E9C77E; --lavanda: #7B6CF6; --tinta: #2E2440; --suave: #6E5D66; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse 120% 70% at 50% 0%, #34377A 0%, var(--indigo) 40%, var(--noche) 100%) fixed; color: #EDE7F3; font: 400 1rem/1.55 Inter, system-ui, sans-serif; }
+    .cielo { position: fixed; inset: 0; pointer-events: none; }
+    .cielo i { position: absolute; border-radius: 50%; background: #FFF6E4; }
+    main { position: relative; max-width: 480px; margin: 0 auto; padding: 28px 18px 40px; }
+    .marca { display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; text-decoration: none; font: 700 1.1rem Outfit, sans-serif; }
+    .marca img { width: 36px; height: 36px; border-radius: 10px; }
+    .quien { text-align: center; margin-top: 26px; }
+    .foto { width: 96px; height: 96px; margin: 0 auto; border-radius: 30px; overflow: hidden; border: 4px solid var(--dorado); background: linear-gradient(135deg, #9B8CF8, #7B6CF6); display: grid; place-items: center; font: 700 44px Outfit, sans-serif; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font: 700 clamp(1.8rem, 7vw, 2.3rem)/1.1 Outfit, sans-serif; margin: 18px 0 6px; color: #fff; }
+    h1 b { color: var(--dorado); }
+    .sub { margin: 0; color: #D9D2E6; font-size: 1.05rem; }
+    .regalo { position: relative; margin: 26px 0 0; background: var(--crema); color: var(--tinta); border-radius: 26px; padding: 22px 20px 20px; box-shadow: 8px 8px 0 rgba(233,199,126,.55); }
+    .sello { position: absolute; top: -18px; left: 50%; transform: translateX(-50%) rotate(-3deg); background: #F07FB0; color: #fff; font: 700 .9rem Outfit, sans-serif; letter-spacing: .08em; padding: 7px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 4px 0 #C2507F; }
+    .regalo h2 { font: 700 1.45rem/1.15 Outfit, sans-serif; margin: 8px 0 6px; text-align: center; color: var(--indigo); }
+    .regalo h2 em { font-style: normal; color: var(--lavanda); }
+    .regalo p { margin: 0 0 14px; text-align: center; color: var(--suave); }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    li { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid #E6D9C8; border-radius: 18px; padding: 12px 14px; font-weight: 600; }
+    li span.n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--lavanda); color: #fff; font: 700 1rem Outfit, sans-serif; }
+    .descargar { text-align: center; margin-top: 26px; }
+    .insignia { display: inline-block; padding: 6px; border-radius: 14px; }
+    .insignia img { width: 230px; height: auto; display: block; }
+    .legal { font-size: .72rem; color: #A9A2C2; margin: 6px 0 0; }
+    .nota { font-size: .85rem; color: #A9A2C2; text-align: center; margin: 22px 0 0; }
+    .nota a { color: var(--dorado); }
+    a:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="cielo" aria-hidden="true"></div>
+  <main>
+    <a class="marca" href="../"><img src="../img/logo.webp" width="36" height="36" alt="">Astro Reader</a>
+
+    <section class="quien">
+      <div class="foto" id="foto">📚</div>
+      <h1 id="titulo">Te invitan a leer en <b>Astro Reader</b></h1>
+      <p class="sub" id="sub">La app para leer tus PDF y EPUB con calma, llevar tu racha y leer en compañía.</p>
+    </section>
+
+    <section class="regalo" aria-labelledby="t-regalo">
+      <div class="sello">REGALO PARA LAS DOS CUENTAS</div>
+      <h2 id="t-regalo">1 mes de <em>Pro</em> gratis</h2>
+      <p>Cumple estos 3 pasos y las dos cuentas ganan 1 mes de Astro Reader Pro.</p>
+      <ol>
+        <li><span class="n">1</span>Descarga la app con el botón de abajo y crea tu cuenta</li>
+        <li><span class="n">2</span>Únete a la comunidad</li>
+        <li><span class="n">3</span>Añade tu primer libro y lee 10 minutos</li>
+      </ol>
+    </section>
+
+    <div class="descargar">
+      <a class="insignia" id="play" href="https://play.google.com/store/apps/details?id=com.astroreader.app">
+        <img src="../test/img/insignia-google-play.png" width="646" height="250" alt="Descargar en Google Play">
+      </a>
+      <p class="legal">Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
+    </div>
+
+    <p class="nota">Si ya tienes la app, abre Comunidad y toca «¿Te invitaron y no aparece?» para escribir el usuario de quien te invitó.</p>
+  </main>
+
+  <script>
+    (function () {
+      const SUPABASE = 'https://ukjtwrjfysniveacxhww.supabase.co';
+      const CLAVE = 'sb_publishable_nprVKjoBaKpkXsDfUCJcQA_gnPBxlrh';
+      const PLAY = 'https://play.google.com/store/apps/details?id=com.astroreader.app';
+
+      // Cielo
+      const cielo = document.querySelector('.cielo');
+      let html = '';
+      for (let i = 0; i < 70; i++) {
+        const t = 1 + Math.random() * 2.2;
+        html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;width:' + t.toFixed(1) + 'px;height:' + t.toFixed(1) + 'px;opacity:' + (0.25 + Math.random() * 0.6).toFixed(2) + '"></i>';
+      }
+      cielo.innerHTML = html;
+
+      const usuario = (new URLSearchParams(location.search).get('u') || '').replace(/^@/, '').trim().toLowerCase();
+      if (!/^[a-z0-9._]{2,30}$/.test(usuario)) return;
+
+      // El botón de Google Play lleva quién invitó (la app lo lee al abrirse por primera vez).
+      document.getElementById('play').href = PLAY + '&referrer=' + encodeURIComponent('invita=' + usuario);
+
+      const rpc = (nombre, cuerpo) =>
+        fetch(SUPABASE + '/rest/v1/rpc/' + nombre, {
+          method: 'POST',
+          headers: { apikey: CLAVE, Authorization: 'Bearer ' + CLAVE, 'Content-Type': 'application/json' },
+          body: JSON.stringify(cuerpo),
+        });
+
+      // Cuenta la visita una vez por sesión del navegador.
+      const clave = 'visita-' + usuario;
+      if (!sessionStorage.getItem(clave)) {
+        sessionStorage.setItem(clave, '1');
+        rpc('contar_visita_invitacion', { p_usuario: usuario }).catch(() => {});
+      }
+
+      // Nombre y foto de quien invita (solo lo público).
+      rpc('perfil_publico', { p_usuario: usuario })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((p) => {
+          if (!p) return;
+          const nombre = p.nombre || '@' + p.usuario;
+          const titulo = document.getElementById('titulo');
+          titulo.textContent = '';
+          const b = document.createElement('b');
+          b.textContent = nombre;
+          titulo.append(b, document.createTextNode(' te invita a leer en Astro Reader'));
+          document.getElementById('sub').textContent = '@' + p.usuario + ' ya lee en Astro Reader y quiere leer contigo.';
+          const foto = document.getElementById('foto');
+          if (p.foto && /^https:\/\//.test(p.foto)) {
+            const img = new Image();
+            img.alt = '';
+            img.src = p.foto;
+            foto.textContent = '';
+            foto.append(img);
+          } else {
+            foto.textContent = nombre.replace('@', '').charAt(0).toUpperCase();
+          }
+          document.title = nombre + ' te invita a Astro Reader';
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

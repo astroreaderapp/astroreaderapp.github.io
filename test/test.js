@@ -276,6 +276,8 @@
     $('.afin-adorno').src = `img/tipos/${t.afin}.png`;
     $('.afin-nombre').textContent = afin.nombre;
     $('.carta-funcion').textContent = t.funcion;
+    // Enlace a la app: astroreader://personalidad/CODIGO (en Android, con regreso a Google Play si no está instalada).
+    $('#poner-perfil').href = 'intent://personalidad/' + codigo + '#Intent;scheme=astroreader;package=com.astroreader.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
     $('.compartir-titulo').textContent = pct ? 'Tu carta, lista para tus historias' : 'La carta de ' + t.nombre;
     ver('resultado');
     imagenActual = null;
